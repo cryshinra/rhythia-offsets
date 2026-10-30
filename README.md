@@ -25,8 +25,10 @@ The snapshot targets **Rhythia Steam build 26184811**, Windows x64. It contains 
 
 This is a partial recovered layout, not every game field. `Functions.json` lists all PE exception-directory ranges, including fragments and runtime code. It is not a list of all game methods. `FieldAccesses.json` contains disassembled memory operands, not resolved class fields. `Types.json` contains known analyst-labelled type identities.
 
-REA 6.7.0's metadata parser cannot recover this binary's RTR 16.0 layout. The separate Ghidra analysis timed out. Exported metadata records these limitations and the completed static and runtime checks.
+Tools: Ghidra 12.1.3 for the native audit, Capstone 5.0.7 for disassembly, and pefile 2024.8.26 for PE tables. The Ghidra audit is incomplete; RTR 16.0 type recovery remains unresolved. Exported metadata records the scope of completed checks.
 
 ## Assets
 
 Fredoka is distributed under the included SIL Open Font License. The avatar was supplied by the project owner and edited to remove its background. No game executable or game media is included.
+
+Tool logos identify the tools used; they do not imply endorsement. The Ghidra logo is from the NSA Ghidra repository (Apache 2.0, license included). The Capstone logo is from the official Capstone website. The pefile file pictogram is a local SVG.

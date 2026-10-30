@@ -51,7 +51,7 @@ $('#copy').addEventListener('click',async()=>{const text=currentText;try{await n
   const response=await fetch('manifest.json');if(!response.ok)throw Error('Manifest missing');manifest=await response.json();const m=manifest.metadata;
   $('#build').textContent=`Build ${m.steamBuild} · x64`;$('#snapshot-date').textContent=m.dumpedAt.slice(0,10)+' · static snapshot';
   $('#entry-count').textContent=`/ ${m.namedEntries} entries`;$('#coverage').textContent=m.coverage;$('#validation').textContent=m.validation;
-  $('#analysis-status').textContent=[m.reaMetadata ? `REA metadata: ${m.reaMetadata.status}. ${m.reaMetadata.reason}` : '',m.ghidraAudit || ''].filter(Boolean).join(' ');
+  $('#analysis-status').textContent=[m.nativeMetadata?.reason || '',m.nativeAnalysis || ''].filter(Boolean).join(' ');
   $('#catalog-counts').textContent=`${m.counts.unwindEntries.toLocaleString()} PE unwind entries · ${m.counts.imports} imports · ${m.counts.exports} exports. Unwind entries include fragments and runtime code; they are not a count of game methods.`;
   $('#hash').textContent=m.sha256;buttons(formats,'#offset-files');buttons(catalogs,'#catalog-files');await select('Offsets.hpp');
 }catch{$('#build').textContent='Snapshot unavailable';$('#code').textContent='Start the local server with start.cmd, then reload this page.';}})();

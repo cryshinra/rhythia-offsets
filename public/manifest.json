@@ -9,18 +9,18 @@
     "imageBase": "0x140000000",
     "imageSize": "0xff78000",
     "peTimestamp": "0x6adcda47",
-    "dumpedAt": "2026-10-30 00:34:02 UTC",
+    "dumpedAt": "2026-10-30 00:55:53 UTC",
     "poweredBy": "cryshinra",
-    "tools": "pefile / Capstone; REA 6.7.0 audit (partial)",
+    "tools": "Ghidra 12.1.3 (audit) / Capstone 5.0.7 / pefile 2024.8.26",
     "coverage": "Curated gameplay layout and complete PE exception/import/export tables. Not every game field.",
     "validation": "Exact EXE hash and static PE checks. 71 entries observed on a paused local map. Other entries are statically checked; not every field behavior was tested.",
     "namedEntries": 104,
-    "reaMetadata": {
+    "nativeMetadata": {
       "status": "partial",
-      "reason": "RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.",
+      "reason": "RTR 16.0 type layout has not been recovered.",
       "recoveredMethodTables": 0
     },
-    "ghidraAudit": "Ghidra 12.1.3 analysis timed out after 900 seconds; not a completed analysis.",
+    "nativeAnalysis": "Full native analysis is incomplete (900-second audit timeout).",
     "runtimeCheck": {
       "checkedAt": "2026-10-30T00:23:22.512427+00:00",
       "observedEntries": 71,
@@ -39,56 +39,56 @@
     {
       "name": "Offsets.hpp",
       "description": "C++ constants",
-      "bytes": 6994,
-      "sha256": "16561841bb78bda2cfea59526de42f5025ff6e747fa5c90ae22c9c94aba63ad3"
+      "bytes": 6887,
+      "sha256": "d0a5cc6dd192160d35871c18c93cd51fd2b013c9c47c6709600f839fe2f6ca54"
     },
     {
       "name": "Offsets.cs",
       "description": "C# constants",
-      "bytes": 5915,
-      "sha256": "69b4df23d974cc693cc436a662491d630a7d68d207fc45e20f7652e7da9a1c8e"
+      "bytes": 5808,
+      "sha256": "f411933ea6aa7b86dfa0a0b16f58a02d67146019fbfc424d99d9823cab4ff9e0"
     },
     {
       "name": "Offsets.json",
       "description": "Offsets with provenance",
-      "bytes": 28935,
-      "sha256": "32a34b13876f005e41b6f0375d19e714e2e9eb21a8e6fcbc27e1875783e5f69a"
+      "bytes": 28893,
+      "sha256": "cf0b7e5b9915c980a1103b00ca3fceeb19aff4b3211653a1112c1a54f41737cb"
     },
     {
       "name": "OffsetsHex.json",
       "description": "Hexadecimal values",
-      "bytes": 4896,
-      "sha256": "40695d761a96b9790d58345293a4d7c9874b4bab71b5ed00bdc8d3ae2dd73add"
+      "bytes": 4854,
+      "sha256": "caf595abe6c5918c37f7b41a2f994c9586c6c4bc8c4d04262cccaf7ccbb7ba56"
     },
     {
       "name": "Offsets.txt",
       "description": "Plain text offsets",
-      "bytes": 7628,
-      "sha256": "156345c9d323d30b8f02e537b5d11ef44052dae4c29ddd94cef7b239a5cfed34"
+      "bytes": 7521,
+      "sha256": "aeb72a24ca7064b252fd8f8af4293dff70fdec50e7d1e6680471dc1b0698c39b"
     },
     {
       "name": "Types.json",
       "description": "Known type identities",
-      "bytes": 2947,
-      "sha256": "4042e0467ca65421c9a470e56c69123f7b3bf1722119e3fe84f9d8da1379af59"
+      "bytes": 2905,
+      "sha256": "6718a2c2bb8025c5abc636541c2e2e52b9e8f259b74a420df98fe95d62ebbadb"
     },
     {
       "name": "Imports.json",
       "description": "PE imports and exports",
-      "bytes": 51429,
-      "sha256": "4f6af2a531cf1be6158f071777f88ca17f84a5109e98f1aa21d17e9a4ce69d17"
+      "bytes": 51387,
+      "sha256": "23b0adbc825d7716a90da1db3415169102298dc6ed2b114371d30e922762a5e2"
     },
     {
       "name": "Functions.json",
       "description": "All PE unwind ranges",
-      "bytes": 12198522,
-      "sha256": "074d0ef48ba2505562d3999bb32def47e7b0f10fa1cf57e9eb015a32924ffd03"
+      "bytes": 12198480,
+      "sha256": "774e12b209ff19c8dc2a9c5fb71bd5af9b921d6fdabc71c54019dba03f6641fc"
     },
     {
       "name": "FieldAccesses.json",
       "description": "Disassembled memory operands",
-      "bytes": 259391,
-      "sha256": "fdc861b08bdb9de09abe2f383ff40d62a777fbf0f42d9bf73a800afce1e6178d"
+      "bytes": 259349,
+      "sha256": "131d7da668235c03aac81ee1a74f802de01105dbc14365ac4a87c1bdd6e05872"
     }
   ]
 }

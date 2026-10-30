@@ -17,6 +17,12 @@
     <section class="workspace" aria-label="Rhythia offset files">
       <div class="intro"><div class="eyebrow">RHYTHIA / WINDOWS X64</div><h2>Rhythia offsets<span>.</span></h2><p>Versioned addresses and object layouts.<br>Preview the files or download your format.</p></div>
       <div class="build-row"><span class="build-badge" id="build">Loading snapshot…</span><span id="snapshot-date"></span></div>
+      <div class="toolchain" aria-label="Analysis tools">
+        <span class="toolchain-label">Tools</span>
+        <a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer" title="Ghidra 12.1.3 - native analysis audit (incomplete)"><img src="assets/ghidra.png" alt="" width="24" height="24">Ghidra <small>audit</small></a>
+        <a href="https://www.capstone-engine.org/" target="_blank" rel="noopener noreferrer" title="Capstone 5.0.7 - disassembly"><img src="assets/capstone.png" alt="" width="21" height="21">Capstone</a>
+        <a href="https://github.com/erocarrera/pefile" target="_blank" rel="noopener noreferrer" title="pefile 2024.8.26 - PE tables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>pefile</a>
+      </div>
       <div class="file-section"><h3>Offsets <span id="entry-count"></span></h3><div class="file-buttons" id="offset-files" role="group" aria-label="Offset formats"></div></div>
       <div class="file-section catalog-section"><h3>Native catalogs</h3><div class="file-buttons" id="catalog-files" role="group" aria-label="Native catalogs"></div></div>
       <div class="editor" aria-label="File viewer">
@@ -26,6 +32,7 @@
         <div class="editor-status"><span id="file-info">UTF-8</span><span id="preview-note">Read-only</span></div>
       </div>
       <div class="usage"><h3>A quick note</h3><p>Match your game build and EXE hash first. Add an RVA to the module base; add a field offset to its object pointer. Re-check after every update.</p><details><summary>Coverage &amp; verification <span aria-hidden="true">+</span></summary><p id="coverage"></p><p id="validation"></p><p id="catalog-counts"></p><p id="analysis-status"></p><p class="hash-label">EXE SHA-256 <code id="hash"></code></p></details></div>
+      <p class="domain-note">too lazy to buy a domain for this shit. sorry about the .vercel.app lol.<br><span>secure your damn game better.</span></p>
       <p class="credit">powered by cryshinra <span aria-hidden="true">✦</span></p>
       <p class="notice" role="status" id="notice"></p>
     </section>

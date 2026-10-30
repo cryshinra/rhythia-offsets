@@ -3,12 +3,11 @@
    Rhythia offsets | powered by cryshinra
    Steam build    : 26184811 (x64)
    Game version   : 1.0.0+91680f837bcdbca7b19a82efb52c4cee46df49d2
-   Dumped with    : pefile / Capstone; REA 6.7.0 audit (partial)
-   Dumped at      : 2026-10-30 00:34:02 UTC
+   Tools          : Ghidra 12.1.3 (audit) / Capstone 5.0.7 / pefile 2024.8.26
+   Dumped at      : 2026-10-30 00:55:53 UTC
    Named entries  : 104
    SHA-256        : 6dff318cd3afd3ccfcaf659f1c142e3182fab5ad72d38ed152333a3a6621ac6a
    Coverage       : curated layout; not all game fields
-   REA metadata   : partial; RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.
    Validation     : 71 entries observed on a paused map
    Address = module base + RVA. Field = object + offset.
    Sub_* labels are unnamed native routines.
