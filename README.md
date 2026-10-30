@@ -16,6 +16,7 @@ Import this private repository into Vercel. Use the **Other** framework preset a
 - `public/assets/`: avatar, favicon and locally hosted Fredoka fonts.
 - `public/downloads/`: C++, C#, JSON and plain-text exports.
 - `public/manifest.json`: build identity, coverage and export hashes.
+- `sdk/`: C++17 read-only SDK, Windows backend, JSON example and tests. See [build instructions](sdk/README.md) and the [server/rules evidence report](sdk/docs/server-and-rules.md).
 
 Local research, runtime reports and analysis tools stay outside this site's Git history and deployment.
 
