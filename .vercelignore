@@ -1,0 +1,9 @@
+evidence/
+tools/
+me.jpg
+requirements.txt
+README.md
+start.cmd
+node_modules/
+.env
+.env.*

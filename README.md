@@ -1,0 +1,32 @@
+# Rhythia offsets
+
+A small static website for versioned Rhythia address catalogs. Powered by cryshinra.
+
+## Run locally
+
+Install Python 3.10+ and double-click `start.cmd`, then open http://127.0.0.1:4188. No dependencies or build step are required.
+
+## Deploy
+
+Import this private repository into Vercel. Use the **Other** framework preset and the repository root. `vercel.json` serves `public/` without a build or install step. No environment variables are needed.
+
+## Files
+
+- `public/index.html`, `style.css`, `app.js`: responsive interface and searchable file viewer.
+- `public/assets/`: avatar, favicon and locally hosted Fredoka fonts.
+- `public/downloads/`: C++, C#, JSON and plain-text exports.
+- `public/manifest.json`: build identity, coverage and export hashes.
+
+Local research, runtime reports and analysis tools stay outside this site's Git history and deployment.
+
+## Coverage
+
+The snapshot targets **Rhythia Steam build 26184811**, Windows x64. It contains **104 named entries**, with **71 observed on one paused local map**. Match the complete EXE SHA-256 before using the data. An RVA is relative to the module base; a field offset is relative to its object pointer.
+
+This is a partial recovered layout, not every game field. `Functions.json` lists all PE exception-directory ranges, including fragments and runtime code. It is not a list of all game methods. `FieldAccesses.json` contains disassembled memory operands, not resolved class fields. `Types.json` contains known analyst-labelled type identities.
+
+REA 6.7.0's metadata parser cannot recover this binary's RTR 16.0 layout. The separate Ghidra analysis timed out. Exported metadata records these limitations and the completed static and runtime checks.
+
+## Assets
+
+Fredoka is distributed under the included SIL Open Font License. The avatar was supplied by the project owner and edited to remove its background. No game executable or game media is included.

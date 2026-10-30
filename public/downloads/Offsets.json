@@ -1,0 +1,976 @@
+{
+  "metadata": {
+    "game": "Rhythia",
+    "steamBuild": "26184811",
+    "fileVersion": "1.0.0.0",
+    "productVersion": "1.0.0+91680f837bcdbca7b19a82efb52c4cee46df49d2",
+    "architecture": "x64",
+    "sha256": "6dff318cd3afd3ccfcaf659f1c142e3182fab5ad72d38ed152333a3a6621ac6a",
+    "imageBase": "0x140000000",
+    "imageSize": "0xff78000",
+    "peTimestamp": "0x6adcda47",
+    "dumpedAt": "2026-10-30 00:34:02 UTC",
+    "poweredBy": "cryshinra",
+    "tools": "pefile / Capstone; REA 6.7.0 audit (partial)",
+    "coverage": "Curated gameplay layout and complete PE exception/import/export tables. Not every game field.",
+    "validation": "Exact EXE hash and static PE checks. 71 entries observed on a paused local map. Other entries are statically checked; not every field behavior was tested.",
+    "namedEntries": 104,
+    "reaMetadata": {
+      "status": "partial",
+      "reason": "RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.",
+      "recoveredMethodTables": 0
+    },
+    "ghidraAudit": "Ghidra 12.1.3 analysis timed out after 900 seconds; not a completed analysis.",
+    "runtimeCheck": {
+      "checkedAt": "2026-10-30T00:23:22.512427+00:00",
+      "observedEntries": 71,
+      "scope": "One paused local map. Pointer identities, array consistency and bounded scalar plausibility; not every field behavior."
+    },
+    "counts": {
+      "namedEntries": 104,
+      "fieldOffsets": 52,
+      "unwindEntries": 124971,
+      "imports": 408,
+      "exports": 39,
+      "fieldAccesses": 1037
+    }
+  },
+  "entries": [
+    {
+      "group": "Rva",
+      "name": "Root",
+      "value": 263433296,
+      "hex": "0xFB3AC50",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "AppType",
+      "value": 247816488,
+      "hex": "0xEC56128",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "SceneType",
+      "value": 247895376,
+      "hex": "0xEC69550",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "MapType",
+      "value": 247938232,
+      "hex": "0xEC73CB8",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "ManagerType",
+      "value": 247896256,
+      "hex": "0xEC698C0",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "CursorType",
+      "value": 247894704,
+      "hex": "0xEC692B0",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "AudioType",
+      "value": 247979232,
+      "hex": "0xEC7DCE0",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "ClockType",
+      "value": 247977760,
+      "hex": "0xEC7D720",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "PauseType",
+      "value": 247895296,
+      "hex": "0xEC69500",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "NotesType",
+      "value": 255778440,
+      "hex": "0xF3EDE88",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "PositionsType",
+      "value": 255844408,
+      "hex": "0xF3FE038",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "StringType",
+      "value": 248203024,
+      "hex": "0xECB4710",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Rva",
+      "name": "SignatureRva",
+      "value": 5160304,
+      "hex": "0x4EBD70",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "Rva",
+      "name": "Signature2Rva",
+      "value": 5157168,
+      "hex": "0x4EB130",
+      "kind": "module_rva",
+      "evidence": "Same-build profile; RVA within image.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "Root",
+      "name": "App",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "App",
+      "name": "Scene",
+      "value": 24,
+      "hex": "0x18",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Cursor",
+      "value": 224,
+      "hex": "0xE0",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Map",
+      "value": 40,
+      "hex": "0x28",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "PauseOverlay",
+      "value": 120,
+      "hex": "0x78",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Audio",
+      "value": 176,
+      "hex": "0xB0",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "SettingsOwner",
+      "value": 264,
+      "hex": "0x108",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Manager",
+      "value": 128,
+      "hex": "0x80",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Speed",
+      "value": 376,
+      "hex": "0x178",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "SpeedScale",
+      "value": 392,
+      "hex": "0x188",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "ScaleSpeed",
+      "value": 433,
+      "hex": "0x1B1",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Scene",
+      "name": "Replay",
+      "value": 431,
+      "hex": "0x1AF",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Pause",
+      "name": "Active",
+      "value": 96,
+      "hex": "0x60",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Audio",
+      "name": "Clock",
+      "value": 16,
+      "hex": "0x10",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "SnapshotSize",
+      "value": 216,
+      "hex": "0xD8",
+      "kind": "size",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "Clock",
+      "name": "Duration",
+      "value": 88,
+      "hex": "0x58",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "Origin",
+      "value": 144,
+      "hex": "0x90",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "Position",
+      "value": 136,
+      "hex": "0x88",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "Rate",
+      "value": 104,
+      "hex": "0x68",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "RunningRate",
+      "value": 96,
+      "hex": "0x60",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "Cap",
+      "value": 168,
+      "hex": "0xA8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "Anchor",
+      "value": 112,
+      "hex": "0x70",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "InterpolationBlocked",
+      "value": 204,
+      "hex": "0xCC",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Clock",
+      "name": "InterpolationEnabled",
+      "value": 207,
+      "hex": "0xCF",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Settings",
+      "name": "Settings",
+      "value": 16,
+      "hex": "0x10",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Settings",
+      "name": "GlobalOffset",
+      "value": 1432,
+      "hex": "0x598",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Settings",
+      "name": "Value",
+      "value": 16,
+      "hex": "0x10",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Map",
+      "name": "Title",
+      "value": 40,
+      "hex": "0x28",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Map",
+      "name": "Notes",
+      "value": 64,
+      "hex": "0x40",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Map",
+      "name": "SongOffset",
+      "value": 160,
+      "hex": "0xA0",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Map",
+      "name": "TimingMode",
+      "value": 172,
+      "hex": "0xAC",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Map",
+      "name": "Offset",
+      "value": 184,
+      "hex": "0xB8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Manager",
+      "name": "Positions",
+      "value": 240,
+      "hex": "0xF0",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Manager",
+      "name": "HitRadius",
+      "value": 364,
+      "hex": "0x16C",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Manager",
+      "name": "SpinModifier",
+      "value": 381,
+      "hex": "0x17D",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "List",
+      "name": "Array",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "List",
+      "name": "Count",
+      "value": 16,
+      "hex": "0x10",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "List",
+      "name": "Version",
+      "value": 20,
+      "hex": "0x14",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Array",
+      "name": "Length",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Array",
+      "name": "Data",
+      "value": 16,
+      "hex": "0x10",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "String",
+      "name": "Length",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "String",
+      "name": "Data",
+      "value": 12,
+      "hex": "0xC",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "SnapshotSize",
+      "value": 160,
+      "hex": "0xA0",
+      "kind": "size",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "Cursor",
+      "name": "Sensitivity",
+      "value": 68,
+      "hex": "0x44",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "BoundsScale",
+      "value": 56,
+      "hex": "0x38",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "Mode",
+      "value": 40,
+      "hex": "0x28",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "Inverted",
+      "value": 84,
+      "hex": "0x54",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "X",
+      "value": 152,
+      "hex": "0x98",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Cursor",
+      "name": "Y",
+      "value": 156,
+      "hex": "0x9C",
+      "kind": "field_offset",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "CorrectionRva",
+      "name": "Fallback",
+      "value": 256245240,
+      "hex": "0xF45FDF8",
+      "kind": "module_rva",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "CorrectionRva",
+      "name": "Constant",
+      "value": 256245216,
+      "hex": "0xF45FDE0",
+      "kind": "module_rva",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "CorrectionRva",
+      "name": "Origin",
+      "value": 256245220,
+      "hex": "0xF45FDE4",
+      "kind": "module_rva",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "CorrectionRva",
+      "name": "Factor",
+      "value": 256245224,
+      "hex": "0xF45FDE8",
+      "kind": "module_rva",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "CorrectionRva",
+      "name": "Unit",
+      "value": 256245228,
+      "hex": "0xF45FDEC",
+      "kind": "module_rva",
+      "evidence": "Recovered layout used by the matching-build reader; not a public symbol.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Note",
+      "name": "Time",
+      "value": 0,
+      "hex": "0x0",
+      "kind": "field_offset",
+      "evidence": "Packed Time:int32, X:float32, Y:float32 note value.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Note",
+      "name": "X",
+      "value": 4,
+      "hex": "0x4",
+      "kind": "field_offset",
+      "evidence": "Packed Time:int32, X:float32, Y:float32 note value.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Note",
+      "name": "Y",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "field_offset",
+      "evidence": "Packed Time:int32, X:float32, Y:float32 note value.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "Note",
+      "name": "Stride",
+      "value": 12,
+      "hex": "0xC",
+      "kind": "size",
+      "evidence": "Packed Time:int32, X:float32, Y:float32 note value.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "WorldPosition",
+      "name": "X",
+      "value": 0,
+      "hex": "0x0",
+      "kind": "field_offset",
+      "evidence": "Vector2 positions array element.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "WorldPosition",
+      "name": "Y",
+      "value": 4,
+      "hex": "0x4",
+      "kind": "field_offset",
+      "evidence": "Vector2 positions array element.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "WorldPosition",
+      "name": "Stride",
+      "value": 8,
+      "hex": "0x8",
+      "kind": "size",
+      "evidence": "Vector2 positions array element.",
+      "runtimeObserved": true
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4DC060",
+      "value": 5095520,
+      "hex": "0x4DC060",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4DDCE0",
+      "value": 5102816,
+      "hex": "0x4DDCE0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4DDD60",
+      "value": 5102944,
+      "hex": "0x4DDD60",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4DF440",
+      "value": 5108800,
+      "hex": "0x4DF440",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4DFD10",
+      "value": 5111056,
+      "hex": "0x4DFD10",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E05A0",
+      "value": 5113248,
+      "hex": "0x4E05A0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E10C0",
+      "value": 5116096,
+      "hex": "0x4E10C0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E1A10",
+      "value": 5118480,
+      "hex": "0x4E1A10",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E1DB0",
+      "value": 5119408,
+      "hex": "0x4E1DB0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E2270",
+      "value": 5120624,
+      "hex": "0x4E2270",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E34E0",
+      "value": 5125344,
+      "hex": "0x4E34E0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E5320",
+      "value": 5133088,
+      "hex": "0x4E5320",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4E8440",
+      "value": 5145664,
+      "hex": "0x4E8440",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "GameplayUpdate",
+      "value": 5157168,
+      "hex": "0x4EB130",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4EBBE0",
+      "value": 5159904,
+      "hex": "0x4EBBE0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "ChartTime",
+      "value": 5160304,
+      "hex": "0x4EBD70",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4EBE20",
+      "value": 5160480,
+      "hex": "0x4EBE20",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4ECA50",
+      "value": 5163600,
+      "hex": "0x4ECA50",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4ED290",
+      "value": 5165712,
+      "hex": "0x4ED290",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4F09C0",
+      "value": 5179840,
+      "hex": "0x4F09C0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4F0EB0",
+      "value": 5181104,
+      "hex": "0x4F0EB0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_4F2500",
+      "value": 5186816,
+      "hex": "0x4F2500",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_59DC00",
+      "value": 5889024,
+      "hex": "0x59DC00",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_5B8CB0",
+      "value": 5999792,
+      "hex": "0x5B8CB0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_5EB200",
+      "value": 6205952,
+      "hex": "0x5EB200",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_5EB3C0",
+      "value": 6206400,
+      "hex": "0x5EB3C0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_74BC70",
+      "value": 7650416,
+      "hex": "0x74BC70",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_74C2E0",
+      "value": 7652064,
+      "hex": "0x74C2E0",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    },
+    {
+      "group": "FunctionRva",
+      "name": "Sub_74C750",
+      "value": 7653200,
+      "hex": "0x74C750",
+      "kind": "function_rva",
+      "evidence": "Current PE unwind entry + Capstone decode. Sub_ names are address labels, not recovered names.",
+      "runtimeObserved": false
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+'use strict';
+const $ = selector => document.querySelector(selector);
+let currentText = '', currentName = '', manifest, requestId = 0;
+const formats = ['Offsets.hpp', 'Offsets.cs', 'Offsets.json', 'OffsetsHex.json', 'Offsets.txt'];
+const catalogs = ['Types.json', 'Imports.json', 'Functions.json', 'FieldAccesses.json'];
+const icons = {hpp:'C++',cs:'C#',json:'{}',txt:'≡'};
+const escape = text => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function highlight(text, query) {
+  const tokens = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b0x[0-9a-f]+\b|\b\d+(?:\.\d+)?\b|^\s*#\w+[^\n]*|\b(?:namespace|inline|constexpr|public|static|class|const|ulong|include|true|false|null|std|uintptr_t)\b/gim;
+  const fragments=[];let end=0;
+  const mark = s => {
+    if(!query) return escape(s);
+    let out='',from=0,pos;const lower=s.toLowerCase(),needle=query.toLowerCase();
+    while((pos=lower.indexOf(needle,from))!==-1){out+=escape(s.slice(from,pos))+'<mark>'+escape(s.slice(pos,pos+query.length))+'</mark>';from=pos+query.length;}
+    return out+escape(s.slice(from));
+  };
+  for(const m of text.matchAll(tokens)) {
+    fragments.push(mark(text.slice(end,m.index)));
+    const t=m[0];const cls=t.startsWith('/*')||t.startsWith('//')?'comment':t.startsWith('"')?'string':/^\s*#/.test(t)?'directive':/^(0x|\d)/i.test(t)?'number':'keyword';
+    fragments.push(...t.split('\n').flatMap((line,i)=>[i?'\n':'',`<span class="token-${cls}">${mark(line)}</span>`]));end=m.index+t.length;
+  }
+  fragments.push(mark(text.slice(end)));return fragments.join('');
+}
+function render() {
+  const query=$('#search').value.trim();const lines=currentText.split('\n');
+  const indices=[];for(let i=0;i<lines.length;i++)if(!query||lines[i].toLowerCase().includes(query.toLowerCase()))indices.push(i);
+  const limit=600;const visible=indices.slice(0,limit);
+  const rendered=highlight(visible.map(i=>lines[i]).join('\n'),query).split('\n');
+  $('#code').innerHTML=visible.length?visible.map((i,j)=>`<span class="line"><span class="ln" aria-hidden="true">${i+1}</span>${rendered[j]||' '}</span>`).join(''):'<span class="error">No matching lines.</span>';
+  $('#matches').textContent=query?`${indices.length.toLocaleString()} lines`:'';
+  $('#preview-note').textContent=indices.length>limit?`First ${limit} lines · download for full file`:'Read-only';
+  $('#file-info').textContent=`${lines.length.toLocaleString()} lines · UTF-8`;
+}
+async function select(name) {
+  const id=++requestId;$('#notice').textContent='';currentName=name;
+  document.querySelectorAll('.file-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.file===name)));
+  $('#filename').textContent=name;$('#download').href=`downloads/${name}`;$('#download').download=name;$('#search').value='';$('#copy').disabled=true;
+  $('#code').textContent='Loading file…';$('#matches').textContent='';
+  try {
+    const response=await fetch(`downloads/${name}`);if(!response.ok)throw Error(`HTTP ${response.status}`);
+    const text=await response.text();if(id!==requestId)return;
+    currentText=text;$('#copy').disabled=false;render();$('.code-scroll').scrollTop=0;
+  }catch(error){if(id!==requestId)return;currentText='';$('#code').textContent='Could not load this file. Please reload.';$('#notice').textContent=`File unavailable: ${name}`;}
+}
+function buttons(names,target) {
+  for(const name of names){const b=document.createElement('button');b.className='file-button';b.dataset.file=name;b.setAttribute('aria-pressed','false');b.title=manifest.files.find(f=>f.name===name)?.description||name;b.innerHTML=`<span class="icon" aria-hidden="true">${icons[name.split('.').pop()]}</span>${escape(name)}`;b.addEventListener('click',()=>select(name));$(target).append(b);}
+}
+let debounce;$('#search').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(render,140)});
+$('#copy').addEventListener('click',async()=>{const text=currentText;try{await navigator.clipboard.writeText(text);$('#notice').textContent='File copied.';}catch{$('#notice').textContent='Clipboard unavailable. Use Download to save the file.';}});
+(async()=>{try{
+  const response=await fetch('manifest.json');if(!response.ok)throw Error('Manifest missing');manifest=await response.json();const m=manifest.metadata;
+  $('#build').textContent=`Build ${m.steamBuild} · x64`;$('#snapshot-date').textContent=m.dumpedAt.slice(0,10)+' · static snapshot';
+  $('#entry-count').textContent=`/ ${m.namedEntries} entries`;$('#coverage').textContent=m.coverage;$('#validation').textContent=m.validation;
+  $('#analysis-status').textContent=[m.reaMetadata ? `REA metadata: ${m.reaMetadata.status}. ${m.reaMetadata.reason}` : '',m.ghidraAudit || ''].filter(Boolean).join(' ');
+  $('#catalog-counts').textContent=`${m.counts.unwindEntries.toLocaleString()} PE unwind entries · ${m.counts.imports} imports · ${m.counts.exports} exports. Unwind entries include fragments and runtime code; they are not a count of game methods.`;
+  $('#hash').textContent=m.sha256;buttons(formats,'#offset-files');buttons(catalogs,'#catalog-files');await select('Offsets.hpp');
+}catch{$('#build').textContent='Snapshot unavailable';$('#code').textContent='Start the local server with start.cmd, then reload this page.';}})();

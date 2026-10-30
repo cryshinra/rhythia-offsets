@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "game": "Rhythia",
+    "steamBuild": "26184811",
+    "fileVersion": "1.0.0.0",
+    "productVersion": "1.0.0+91680f837bcdbca7b19a82efb52c4cee46df49d2",
+    "architecture": "x64",
+    "sha256": "6dff318cd3afd3ccfcaf659f1c142e3182fab5ad72d38ed152333a3a6621ac6a",
+    "imageBase": "0x140000000",
+    "imageSize": "0xff78000",
+    "peTimestamp": "0x6adcda47",
+    "dumpedAt": "2026-10-30 00:34:02 UTC",
+    "poweredBy": "cryshinra",
+    "tools": "pefile / Capstone; REA 6.7.0 audit (partial)",
+    "coverage": "Curated gameplay layout and complete PE exception/import/export tables. Not every game field.",
+    "validation": "Exact EXE hash and static PE checks. 71 entries observed on a paused local map. Other entries are statically checked; not every field behavior was tested.",
+    "namedEntries": 104,
+    "reaMetadata": {
+      "status": "partial",
+      "reason": "RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.",
+      "recoveredMethodTables": 0
+    },
+    "ghidraAudit": "Ghidra 12.1.3 analysis timed out after 900 seconds; not a completed analysis.",
+    "runtimeCheck": {
+      "checkedAt": "2026-10-30T00:23:22.512427+00:00",
+      "observedEntries": 71,
+      "scope": "One paused local map. Pointer identities, array consistency and bounded scalar plausibility; not every field behavior."
+    },
+    "counts": {
+      "namedEntries": 104,
+      "fieldOffsets": 52,
+      "unwindEntries": 124971,
+      "imports": 408,
+      "exports": 39,
+      "fieldAccesses": 1037
+    }
+  },
+  "types": [
+    {
+      "label": "AppType",
+      "methodTableRva": "0xEC56128",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "SceneType",
+      "methodTableRva": "0xEC69550",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "MapType",
+      "methodTableRva": "0xEC73CB8",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "ManagerType",
+      "methodTableRva": "0xEC698C0",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "CursorType",
+      "methodTableRva": "0xEC692B0",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "AudioType",
+      "methodTableRva": "0xEC7DCE0",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "ClockType",
+      "methodTableRva": "0xEC7D720",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "PauseType",
+      "methodTableRva": "0xEC69500",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "NotesType",
+      "methodTableRva": "0xF3EDE88",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "PositionsType",
+      "methodTableRva": "0xF3FE038",
+      "nameOrigin": "analyst-assigned"
+    },
+    {
+      "label": "StringType",
+      "methodTableRva": "0xECB4710",
+      "nameOrigin": "analyst-assigned"
+    }
+  ],
+  "limitations": "Only known method table identities; not complete type recovery."
+}

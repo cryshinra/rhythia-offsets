@@ -1,0 +1,16 @@
+__pycache__/
+.venv/
+evidence/rea-*.json
+evidence/rea-*.txt
+*.log
+evidence/*.dll
+evidence/upstream-*.ts
+/evidence/
+/tools/
+/me.jpg
+/requirements.txt
+/.vercel/
+node_modules/
+.env
+.env.*
+!.env.example

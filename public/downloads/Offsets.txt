@@ -1,0 +1,119 @@
+/* ============================================================
+   Rhythia offsets | powered by cryshinra
+   Steam build    : 26184811 (x64)
+   Game version   : 1.0.0+91680f837bcdbca7b19a82efb52c4cee46df49d2
+   Dumped with    : pefile / Capstone; REA 6.7.0 audit (partial)
+   Dumped at      : 2026-10-30 00:34:02 UTC
+   Named entries  : 104
+   SHA-256        : 6dff318cd3afd3ccfcaf659f1c142e3182fab5ad72d38ed152333a3a6621ac6a
+   Coverage       : curated layout; not all game fields
+   REA metadata   : partial; RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.
+   Validation     : 71 entries observed on a paused map
+   Address = module base + RVA. Field = object + offset.
+   Sub_* labels are unnamed native routines.
+   ============================================================ */
+
+Rva.Root                              0xFB3AC50  module_rva
+Rva.AppType                           0xEC56128  module_rva
+Rva.SceneType                         0xEC69550  module_rva
+Rva.MapType                           0xEC73CB8  module_rva
+Rva.ManagerType                       0xEC698C0  module_rva
+Rva.CursorType                        0xEC692B0  module_rva
+Rva.AudioType                         0xEC7DCE0  module_rva
+Rva.ClockType                         0xEC7D720  module_rva
+Rva.PauseType                         0xEC69500  module_rva
+Rva.NotesType                         0xF3EDE88  module_rva
+Rva.PositionsType                     0xF3FE038  module_rva
+Rva.StringType                        0xECB4710  module_rva
+Rva.SignatureRva                       0x4EBD70  module_rva
+Rva.Signature2Rva                      0x4EB130  module_rva
+Root.App                                     0x8  field_offset
+App.Scene                                  0x18  field_offset
+Scene.Cursor                                 0xE0  field_offset
+Scene.Map                                    0x28  field_offset
+Scene.PauseOverlay                           0x78  field_offset
+Scene.Audio                                  0xB0  field_offset
+Scene.SettingsOwner                         0x108  field_offset
+Scene.Manager                                0x80  field_offset
+Scene.Speed                                 0x178  field_offset
+Scene.SpeedScale                            0x188  field_offset
+Scene.ScaleSpeed                            0x1B1  field_offset
+Scene.Replay                                0x1AF  field_offset
+Pause.Active                                 0x60  field_offset
+Audio.Clock                                  0x10  field_offset
+Clock.SnapshotSize                           0xD8  size
+Clock.Duration                               0x58  field_offset
+Clock.Origin                                 0x90  field_offset
+Clock.Position                               0x88  field_offset
+Clock.Rate                                   0x68  field_offset
+Clock.RunningRate                            0x60  field_offset
+Clock.Cap                                    0xA8  field_offset
+Clock.Anchor                                 0x70  field_offset
+Clock.InterpolationBlocked                   0xCC  field_offset
+Clock.InterpolationEnabled                   0xCF  field_offset
+Settings.Settings                               0x10  field_offset
+Settings.GlobalOffset                          0x598  field_offset
+Settings.Value                                  0x10  field_offset
+Map.Title                                  0x28  field_offset
+Map.Notes                                  0x40  field_offset
+Map.SongOffset                             0xA0  field_offset
+Map.TimingMode                             0xAC  field_offset
+Map.Offset                                 0xB8  field_offset
+Manager.Positions                              0xF0  field_offset
+Manager.HitRadius                             0x16C  field_offset
+Manager.SpinModifier                          0x17D  field_offset
+List.Array                                   0x8  field_offset
+List.Count                                  0x10  field_offset
+List.Version                                0x14  field_offset
+Array.Length                                  0x8  field_offset
+Array.Data                                   0x10  field_offset
+String.Length                                  0x8  field_offset
+String.Data                                    0xC  field_offset
+Cursor.SnapshotSize                           0xA0  size
+Cursor.Sensitivity                            0x44  field_offset
+Cursor.BoundsScale                            0x38  field_offset
+Cursor.Mode                                   0x28  field_offset
+Cursor.Inverted                               0x54  field_offset
+Cursor.X                                      0x98  field_offset
+Cursor.Y                                      0x9C  field_offset
+CorrectionRva.Fallback                          0xF45FDF8  module_rva
+CorrectionRva.Constant                          0xF45FDE0  module_rva
+CorrectionRva.Origin                            0xF45FDE4  module_rva
+CorrectionRva.Factor                            0xF45FDE8  module_rva
+CorrectionRva.Unit                              0xF45FDEC  module_rva
+Note.Time                                    0x0  field_offset
+Note.X                                       0x4  field_offset
+Note.Y                                       0x8  field_offset
+Note.Stride                                  0xC  size
+WorldPosition.X                                       0x0  field_offset
+WorldPosition.Y                                       0x4  field_offset
+WorldPosition.Stride                                  0x8  size
+FunctionRva.Sub_4DC060                         0x4DC060  function_rva
+FunctionRva.Sub_4DDCE0                         0x4DDCE0  function_rva
+FunctionRva.Sub_4DDD60                         0x4DDD60  function_rva
+FunctionRva.Sub_4DF440                         0x4DF440  function_rva
+FunctionRva.Sub_4DFD10                         0x4DFD10  function_rva
+FunctionRva.Sub_4E05A0                         0x4E05A0  function_rva
+FunctionRva.Sub_4E10C0                         0x4E10C0  function_rva
+FunctionRva.Sub_4E1A10                         0x4E1A10  function_rva
+FunctionRva.Sub_4E1DB0                         0x4E1DB0  function_rva
+FunctionRva.Sub_4E2270                         0x4E2270  function_rva
+FunctionRva.Sub_4E34E0                         0x4E34E0  function_rva
+FunctionRva.Sub_4E5320                         0x4E5320  function_rva
+FunctionRva.Sub_4E8440                         0x4E8440  function_rva
+FunctionRva.GameplayUpdate                     0x4EB130  function_rva
+FunctionRva.Sub_4EBBE0                         0x4EBBE0  function_rva
+FunctionRva.ChartTime                          0x4EBD70  function_rva
+FunctionRva.Sub_4EBE20                         0x4EBE20  function_rva
+FunctionRva.Sub_4ECA50                         0x4ECA50  function_rva
+FunctionRva.Sub_4ED290                         0x4ED290  function_rva
+FunctionRva.Sub_4F09C0                         0x4F09C0  function_rva
+FunctionRva.Sub_4F0EB0                         0x4F0EB0  function_rva
+FunctionRva.Sub_4F2500                         0x4F2500  function_rva
+FunctionRva.Sub_59DC00                         0x59DC00  function_rva
+FunctionRva.Sub_5B8CB0                         0x5B8CB0  function_rva
+FunctionRva.Sub_5EB200                         0x5EB200  function_rva
+FunctionRva.Sub_5EB3C0                         0x5EB3C0  function_rva
+FunctionRva.Sub_74BC70                         0x74BC70  function_rva
+FunctionRva.Sub_74C2E0                         0x74C2E0  function_rva
+FunctionRva.Sub_74C750                         0x74C750  function_rva

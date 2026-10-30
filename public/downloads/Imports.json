@@ -1,0 +1,2316 @@
+{
+  "metadata": {
+    "game": "Rhythia",
+    "steamBuild": "26184811",
+    "fileVersion": "1.0.0.0",
+    "productVersion": "1.0.0+91680f837bcdbca7b19a82efb52c4cee46df49d2",
+    "architecture": "x64",
+    "sha256": "6dff318cd3afd3ccfcaf659f1c142e3182fab5ad72d38ed152333a3a6621ac6a",
+    "imageBase": "0x140000000",
+    "imageSize": "0xff78000",
+    "peTimestamp": "0x6adcda47",
+    "dumpedAt": "2026-10-30 00:34:02 UTC",
+    "poweredBy": "cryshinra",
+    "tools": "pefile / Capstone; REA 6.7.0 audit (partial)",
+    "coverage": "Curated gameplay layout and complete PE exception/import/export tables. Not every game field.",
+    "validation": "Exact EXE hash and static PE checks. 71 entries observed on a paused local map. Other entries are statically checked; not every field behavior was tested.",
+    "namedEntries": 104,
+    "reaMetadata": {
+      "status": "partial",
+      "reason": "RTR 16.0 is detected but this parser supports only the .NET 8 RTR 9.1 method-table layout.",
+      "recoveredMethodTables": 0
+    },
+    "ghidraAudit": "Ghidra 12.1.3 analysis timed out after 900 seconds; not a completed analysis.",
+    "runtimeCheck": {
+      "checkedAt": "2026-10-30T00:23:22.512427+00:00",
+      "observedEntries": 71,
+      "scope": "One paused local map. Pointer identities, array consistency and bounded scalar plausibility; not every field behavior."
+    },
+    "counts": {
+      "namedEntries": 104,
+      "fieldOffsets": 52,
+      "unwindEntries": 124971,
+      "imports": 408,
+      "exports": 39,
+      "fieldAccesses": 1037
+    }
+  },
+  "imports": [
+    {
+      "module": "ADVAPI32.dll",
+      "name": "AddMandatoryAce",
+      "iatRva": "0x1845000"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "AdjustTokenPrivileges",
+      "iatRva": "0x1845008"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "CreateWellKnownSid",
+      "iatRva": "0x1845010"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "DeregisterEventSource",
+      "iatRva": "0x1845018"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "DuplicateTokenEx",
+      "iatRva": "0x1845020"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "EqualSid",
+      "iatRva": "0x1845028"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetAce",
+      "iatRva": "0x1845030"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetLengthSid",
+      "iatRva": "0x1845038"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetSecurityDescriptorLength",
+      "iatRva": "0x1845040"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetSidSubAuthority",
+      "iatRva": "0x1845048"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetSidSubAuthorityCount",
+      "iatRva": "0x1845050"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetTokenInformation",
+      "iatRva": "0x1845058"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "GetWindowsAccountDomainSid",
+      "iatRva": "0x1845060"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "ImpersonateLoggedOnUser",
+      "iatRva": "0x1845068"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "InitializeAcl",
+      "iatRva": "0x1845070"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "InitializeSecurityDescriptor",
+      "iatRva": "0x1845078"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "LookupPrivilegeValueW",
+      "iatRva": "0x1845080"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "OpenProcessToken",
+      "iatRva": "0x1845088"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "OpenThreadToken",
+      "iatRva": "0x1845090"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegCloseKey",
+      "iatRva": "0x1845098"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegEnumKeyExW",
+      "iatRva": "0x18450a0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegNotifyChangeKeyValue",
+      "iatRva": "0x18450a8"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegOpenKeyExW",
+      "iatRva": "0x18450b0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegQueryValueExW",
+      "iatRva": "0x18450b8"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RegisterEventSourceW",
+      "iatRva": "0x18450c0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "ReportEventW",
+      "iatRva": "0x18450c8"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "RevertToSelf",
+      "iatRva": "0x18450d0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "SetSecurityDescriptorDacl",
+      "iatRva": "0x18450d8"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "SetSecurityDescriptorGroup",
+      "iatRva": "0x18450e0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "SetSecurityDescriptorOwner",
+      "iatRva": "0x18450e8"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "SetSecurityDescriptorSacl",
+      "iatRva": "0x18450f0"
+    },
+    {
+      "module": "ADVAPI32.dll",
+      "name": "SetThreadToken",
+      "iatRva": "0x18450f8"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptCreateHash",
+      "iatRva": "0x1845c10"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptCloseAlgorithmProvider",
+      "iatRva": "0x1845c18"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptHashData",
+      "iatRva": "0x1845c20"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptOpenAlgorithmProvider",
+      "iatRva": "0x1845c28"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptSetProperty",
+      "iatRva": "0x1845c30"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptDestroyHash",
+      "iatRva": "0x1845c38"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptDecrypt",
+      "iatRva": "0x1845c40"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptDestroyKey",
+      "iatRva": "0x1845c48"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptEncrypt",
+      "iatRva": "0x1845c50"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptExportKey",
+      "iatRva": "0x1845c58"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptFinishHash",
+      "iatRva": "0x1845c60"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptGenRandom",
+      "iatRva": "0x1845c68"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptGenerateSymmetricKey",
+      "iatRva": "0x1845c70"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptImportKey",
+      "iatRva": "0x1845c78"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptGetProperty",
+      "iatRva": "0x1845c80"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptImportKeyPair",
+      "iatRva": "0x1845c88"
+    },
+    {
+      "module": "bcrypt.dll",
+      "name": "BCryptDeriveKeyPBKDF2",
+      "iatRva": "0x1845c90"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertSerializeCertificateStoreElement",
+      "iatRva": "0x1845108"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertSaveStore",
+      "iatRva": "0x1845110"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertVerifyCertificateChainPolicy",
+      "iatRva": "0x1845118"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertOpenStore",
+      "iatRva": "0x1845120"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertNameToStrW",
+      "iatRva": "0x1845128"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertGetNameStringW",
+      "iatRva": "0x1845130"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "PFXImportCertStore",
+      "iatRva": "0x1845138"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "PFXExportCertStoreEx",
+      "iatRva": "0x1845140"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptUnprotectData",
+      "iatRva": "0x1845148"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptQueryObject",
+      "iatRva": "0x1845150"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptProtectData",
+      "iatRva": "0x1845158"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertGetCertificateContextProperty",
+      "iatRva": "0x1845160"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptMsgGetParam",
+      "iatRva": "0x1845168"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptMsgClose",
+      "iatRva": "0x1845170"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptImportPublicKeyInfoEx2",
+      "iatRva": "0x1845178"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptFormatObject",
+      "iatRva": "0x1845180"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptFindOIDInfo",
+      "iatRva": "0x1845188"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CryptDecodeObject",
+      "iatRva": "0x1845190"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertAddCertificateContextToStore",
+      "iatRva": "0x1845198"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertAddCertificateLinkToStore",
+      "iatRva": "0x18451a0"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertCloseStore",
+      "iatRva": "0x18451a8"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertControlStore",
+      "iatRva": "0x18451b0"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertCreateCertificateChainEngine",
+      "iatRva": "0x18451b8"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertDuplicateCertificateContext",
+      "iatRva": "0x18451c0"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertEnumCertificatesInStore",
+      "iatRva": "0x18451c8"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertFindCertificateInStore",
+      "iatRva": "0x18451d0"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertFreeCertificateChain",
+      "iatRva": "0x18451d8"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertFreeCertificateChainEngine",
+      "iatRva": "0x18451e0"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertFreeCertificateContext",
+      "iatRva": "0x18451e8"
+    },
+    {
+      "module": "CRYPT32.dll",
+      "name": "CertGetCertificateChain",
+      "iatRva": "0x18451f0"
+    },
+    {
+      "module": "IPHLPAPI.DLL",
+      "name": "ConvertInterfaceLuidToIndex",
+      "iatRva": "0x1845200"
+    },
+    {
+      "module": "IPHLPAPI.DLL",
+      "name": "ConvertInterfaceNameToLuidW",
+      "iatRva": "0x1845208"
+    },
+    {
+      "module": "IPHLPAPI.DLL",
+      "name": "GetNetworkParams",
+      "iatRva": "0x1845210"
+    },
+    {
+      "module": "IPHLPAPI.DLL",
+      "name": "GetPerAdapterInfo",
+      "iatRva": "0x1845218"
+    },
+    {
+      "module": "IPHLPAPI.DLL",
+      "name": "GetAdaptersAddresses",
+      "iatRva": "0x1845220"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "HeapFree",
+      "iatRva": "0x1845230"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlLookupFunctionEntry",
+      "iatRva": "0x1845238"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "UnhandledExceptionFilter",
+      "iatRva": "0x1845240"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetUnhandledExceptionFilter",
+      "iatRva": "0x1845248"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TerminateProcess",
+      "iatRva": "0x1845250"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "IsProcessorFeaturePresent",
+      "iatRva": "0x1845258"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlUnwindEx",
+      "iatRva": "0x1845260"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlPcToFileHeader",
+      "iatRva": "0x1845268"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "EncodePointer",
+      "iatRva": "0x1845270"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "InitializeCriticalSectionAndSpinCount",
+      "iatRva": "0x1845278"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TlsAlloc",
+      "iatRva": "0x1845280"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TlsGetValue",
+      "iatRva": "0x1845288"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TlsSetValue",
+      "iatRva": "0x1845290"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TlsFree",
+      "iatRva": "0x1845298"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "InitializeSListHead",
+      "iatRva": "0x18452a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CancelIoEx",
+      "iatRva": "0x18452a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CancelSynchronousIo",
+      "iatRva": "0x18452b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CancelThreadpoolIo",
+      "iatRva": "0x18452b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CloseHandle",
+      "iatRva": "0x18452c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CloseThreadpoolIo",
+      "iatRva": "0x18452c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CloseThreadpoolWait",
+      "iatRva": "0x18452d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CloseThreadpoolWork",
+      "iatRva": "0x18452d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CopyFileExW",
+      "iatRva": "0x18452e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateDirectoryW",
+      "iatRva": "0x18452e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateEventExW",
+      "iatRva": "0x18452f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateFileMappingW",
+      "iatRva": "0x18452f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateFileW",
+      "iatRva": "0x1845300"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateMutexExW",
+      "iatRva": "0x1845308"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreatePipe",
+      "iatRva": "0x1845310"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateProcessW",
+      "iatRva": "0x1845318"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateThread",
+      "iatRva": "0x1845320"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateThreadpoolIo",
+      "iatRva": "0x1845328"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateThreadpoolTimer",
+      "iatRva": "0x1845330"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateThreadpoolWait",
+      "iatRva": "0x1845338"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateThreadpoolWork",
+      "iatRva": "0x1845340"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateWaitableTimerExW",
+      "iatRva": "0x1845348"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DeleteCriticalSection",
+      "iatRva": "0x1845350"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DeleteFileW",
+      "iatRva": "0x1845358"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DeleteVolumeMountPointW",
+      "iatRva": "0x1845360"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DeviceIoControl",
+      "iatRva": "0x1845368"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DuplicateHandle",
+      "iatRva": "0x1845370"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "EnterCriticalSection",
+      "iatRva": "0x1845378"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "ExpandEnvironmentStringsW",
+      "iatRva": "0x1845380"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FileTimeToSystemTime",
+      "iatRva": "0x1845388"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FindClose",
+      "iatRva": "0x1845390"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FindFirstFileExW",
+      "iatRva": "0x1845398"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FindNextFileW",
+      "iatRva": "0x18453a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlushFileBuffers",
+      "iatRva": "0x18453a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlushViewOfFile",
+      "iatRva": "0x18453b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FormatMessageW",
+      "iatRva": "0x18453b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FreeLibrary",
+      "iatRva": "0x18453c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCPInfo",
+      "iatRva": "0x18453c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCPInfoExW",
+      "iatRva": "0x18453d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetConsoleCP",
+      "iatRva": "0x18453d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetConsoleMode",
+      "iatRva": "0x18453e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetConsoleOutputCP",
+      "iatRva": "0x18453e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentDirectoryW",
+      "iatRva": "0x18453f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentProcess",
+      "iatRva": "0x18453f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentProcessId",
+      "iatRva": "0x1845400"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentProcessorNumberEx",
+      "iatRva": "0x1845408"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentThread",
+      "iatRva": "0x1845410"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetCurrentThreadId",
+      "iatRva": "0x1845418"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetDriveTypeW",
+      "iatRva": "0x1845420"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetDynamicTimeZoneInformation",
+      "iatRva": "0x1845428"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetEnvironmentVariableW",
+      "iatRva": "0x1845430"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetExitCodeProcess",
+      "iatRva": "0x1845438"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetFileAttributesExW",
+      "iatRva": "0x1845440"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetFileInformationByHandleEx",
+      "iatRva": "0x1845448"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetFileType",
+      "iatRva": "0x1845450"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetFinalPathNameByHandleW",
+      "iatRva": "0x1845458"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetFullPathNameW",
+      "iatRva": "0x1845460"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLastError",
+      "iatRva": "0x1845468"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLocaleInfoEx",
+      "iatRva": "0x1845470"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLogicalDrives",
+      "iatRva": "0x1845478"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLongPathNameW",
+      "iatRva": "0x1845480"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetModuleFileNameW",
+      "iatRva": "0x1845488"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetNativeSystemInfo",
+      "iatRva": "0x1845490"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetOverlappedResult",
+      "iatRva": "0x1845498"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetProcAddress",
+      "iatRva": "0x18454a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetProcessHeap",
+      "iatRva": "0x18454a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetProcessId",
+      "iatRva": "0x18454b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetStdHandle",
+      "iatRva": "0x18454b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetSystemDirectoryW",
+      "iatRva": "0x18454c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetSystemInfo",
+      "iatRva": "0x18454c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetSystemTime",
+      "iatRva": "0x18454d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetThreadPriority",
+      "iatRva": "0x18454d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetTickCount64",
+      "iatRva": "0x18454e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetTimeZoneInformation",
+      "iatRva": "0x18454e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GlobalMemoryStatusEx",
+      "iatRva": "0x18454f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "HeapAlloc",
+      "iatRva": "0x18454f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "InitializeConditionVariable",
+      "iatRva": "0x1845500"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "InitializeCriticalSection",
+      "iatRva": "0x1845508"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "IsWow64Process",
+      "iatRva": "0x1845510"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32EnumProcessModulesEx",
+      "iatRva": "0x1845518"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32EnumProcesses",
+      "iatRva": "0x1845520"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32GetModuleBaseNameW",
+      "iatRva": "0x1845528"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32GetModuleFileNameExW",
+      "iatRva": "0x1845530"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32GetModuleInformation",
+      "iatRva": "0x1845538"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LeaveCriticalSection",
+      "iatRva": "0x1845540"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LoadLibraryA",
+      "iatRva": "0x1845548"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LoadLibraryExW",
+      "iatRva": "0x1845550"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LocalAlloc",
+      "iatRva": "0x1845558"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LocalFree",
+      "iatRva": "0x1845560"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "MapViewOfFile",
+      "iatRva": "0x1845568"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "MoveFileExW",
+      "iatRva": "0x1845570"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "MultiByteToWideChar",
+      "iatRva": "0x1845578"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "OpenProcess",
+      "iatRva": "0x1845580"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "OpenThread",
+      "iatRva": "0x1845588"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "OutputDebugStringW",
+      "iatRva": "0x1845590"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "QueryPerformanceCounter",
+      "iatRva": "0x1845598"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "QueryPerformanceFrequency",
+      "iatRva": "0x18455a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "QueryUnbiasedInterruptTime",
+      "iatRva": "0x18455a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RaiseFailFastException",
+      "iatRva": "0x18455b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "ReadConsoleW",
+      "iatRva": "0x18455b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "ReadFile",
+      "iatRva": "0x18455c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RemoveDirectoryW",
+      "iatRva": "0x18455c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "ResetEvent",
+      "iatRva": "0x18455d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "ResumeThread",
+      "iatRva": "0x18455d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetEnvironmentVariableW",
+      "iatRva": "0x18455e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetEvent",
+      "iatRva": "0x18455e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetFileInformationByHandle",
+      "iatRva": "0x18455f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetFilePointerEx",
+      "iatRva": "0x18455f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetLastError",
+      "iatRva": "0x1845600"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetPriorityClass",
+      "iatRva": "0x1845608"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetThreadErrorMode",
+      "iatRva": "0x1845610"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetThreadPriority",
+      "iatRva": "0x1845618"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetThreadpoolTimer",
+      "iatRva": "0x1845620"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetThreadpoolWait",
+      "iatRva": "0x1845628"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetWaitableTimerEx",
+      "iatRva": "0x1845630"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "Sleep",
+      "iatRva": "0x1845638"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SleepConditionVariableCS",
+      "iatRva": "0x1845640"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "StartThreadpoolIo",
+      "iatRva": "0x1845648"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SubmitThreadpoolWork",
+      "iatRva": "0x1845650"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SystemTimeToFileTime",
+      "iatRva": "0x1845658"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "TzSpecificLocalTimeToSystemTime",
+      "iatRva": "0x1845660"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "UnmapViewOfFile",
+      "iatRva": "0x1845668"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualAlloc",
+      "iatRva": "0x1845670"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualFree",
+      "iatRva": "0x1845678"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualQuery",
+      "iatRva": "0x1845680"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WaitForMultipleObjectsEx",
+      "iatRva": "0x1845688"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WaitForSingleObject",
+      "iatRva": "0x1845690"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WaitForThreadpoolWaitCallbacks",
+      "iatRva": "0x1845698"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WaitNamedPipeW",
+      "iatRva": "0x18456a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WakeConditionVariable",
+      "iatRva": "0x18456a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WideCharToMultiByte",
+      "iatRva": "0x18456b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WriteConsoleW",
+      "iatRva": "0x18456b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WriteFile",
+      "iatRva": "0x18456c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RaiseException",
+      "iatRva": "0x18456c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "AddVectoredExceptionHandler",
+      "iatRva": "0x18456d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetModuleHandleW",
+      "iatRva": "0x18456d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlVirtualUnwind",
+      "iatRva": "0x18456e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlCaptureContext",
+      "iatRva": "0x18456e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "RtlRestoreContext",
+      "iatRva": "0x18456f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VerSetConditionMask",
+      "iatRva": "0x18456f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlsAlloc",
+      "iatRva": "0x1845700"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlsGetValue",
+      "iatRva": "0x1845708"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlsSetValue",
+      "iatRva": "0x1845710"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "WaitForSingleObjectEx",
+      "iatRva": "0x1845718"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateEventW",
+      "iatRva": "0x1845720"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SwitchToThread",
+      "iatRva": "0x1845728"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SuspendThread",
+      "iatRva": "0x1845730"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlushProcessWriteBuffers",
+      "iatRva": "0x1845738"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetThreadContext",
+      "iatRva": "0x1845740"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetThreadContext",
+      "iatRva": "0x1845748"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "FlushInstructionCache",
+      "iatRva": "0x1845750"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetSystemTimeAsFileTime",
+      "iatRva": "0x1845758"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualProtect",
+      "iatRva": "0x1845760"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "CreateMemoryResourceNotification",
+      "iatRva": "0x1845768"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "QueryInformationJobObject",
+      "iatRva": "0x1845770"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetModuleHandleExW",
+      "iatRva": "0x1845778"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetProcessAffinityMask",
+      "iatRva": "0x1845780"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VerifyVersionInfoW",
+      "iatRva": "0x1845788"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "InitializeContext",
+      "iatRva": "0x1845790"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetEnabledXStateFeatures",
+      "iatRva": "0x1845798"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "LocateXStateFeature",
+      "iatRva": "0x18457a0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SetXStateFeaturesMask",
+      "iatRva": "0x18457a8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "DebugBreak",
+      "iatRva": "0x18457b0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "SleepEx",
+      "iatRva": "0x18457b8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLogicalProcessorInformation",
+      "iatRva": "0x18457c0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLogicalProcessorInformationEx",
+      "iatRva": "0x18457c8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetLargePageMinimum",
+      "iatRva": "0x18457d0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualUnlock",
+      "iatRva": "0x18457d8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "VirtualAllocExNuma",
+      "iatRva": "0x18457e0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "IsProcessInJob",
+      "iatRva": "0x18457e8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetNumaHighestNodeNumber",
+      "iatRva": "0x18457f0"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "GetProcessGroupAffinity",
+      "iatRva": "0x18457f8"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "K32GetProcessMemoryInfo",
+      "iatRva": "0x1845800"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "IsDebuggerPresent",
+      "iatRva": "0x1845808"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "HeapCreate",
+      "iatRva": "0x1845810"
+    },
+    {
+      "module": "KERNEL32.dll",
+      "name": "HeapDestroy",
+      "iatRva": "0x1845818"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptFinalizeKey",
+      "iatRva": "0x1845ca0"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptFreeObject",
+      "iatRva": "0x1845ca8"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptGetProperty",
+      "iatRva": "0x1845cb0"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptImportKey",
+      "iatRva": "0x1845cb8"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptOpenKey",
+      "iatRva": "0x1845cc0"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptOpenStorageProvider",
+      "iatRva": "0x1845cc8"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptSetProperty",
+      "iatRva": "0x1845cd0"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptDeleteKey",
+      "iatRva": "0x1845cd8"
+    },
+    {
+      "module": "ncrypt.dll",
+      "name": "NCryptCreatePersistedKey",
+      "iatRva": "0x1845ce0"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoGetApartmentType",
+      "iatRva": "0x1845cf0"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoGetContextToken",
+      "iatRva": "0x1845cf8"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoInitializeEx",
+      "iatRva": "0x1845d00"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoTaskMemAlloc",
+      "iatRva": "0x1845d08"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoTaskMemFree",
+      "iatRva": "0x1845d10"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoCreateGuid",
+      "iatRva": "0x1845d18"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoCreateInstance",
+      "iatRva": "0x1845d20"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoUninitialize",
+      "iatRva": "0x1845d28"
+    },
+    {
+      "module": "ole32.dll",
+      "name": "CoWaitForMultipleHandles",
+      "iatRva": "0x1845d30"
+    },
+    {
+      "module": "OLEAUT32.dll",
+      "name": "SysAllocStringLen",
+      "iatRva": "0x1845828"
+    },
+    {
+      "module": "OLEAUT32.dll",
+      "name": "SysFreeString",
+      "iatRva": "0x1845830"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSAStartup",
+      "iatRva": "0x1845840"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSASocketW",
+      "iatRva": "0x1845848"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSASend",
+      "iatRva": "0x1845850"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSARecv",
+      "iatRva": "0x1845858"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSAIoctl",
+      "iatRva": "0x1845860"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSAGetOverlappedResult",
+      "iatRva": "0x1845868"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSAEventSelect",
+      "iatRva": "0x1845870"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSAConnect",
+      "iatRva": "0x1845878"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "bind",
+      "iatRva": "0x1845880"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "shutdown",
+      "iatRva": "0x1845888"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "setsockopt",
+      "iatRva": "0x1845890"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "send",
+      "iatRva": "0x1845898"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "GetNameInfoW",
+      "iatRva": "0x18458a0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "recv",
+      "iatRva": "0x18458a8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "ioctlsocket",
+      "iatRva": "0x18458b0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "getsockopt",
+      "iatRva": "0x18458b8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "getsockname",
+      "iatRva": "0x18458c0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "getpeername",
+      "iatRva": "0x18458c8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "closesocket",
+      "iatRva": "0x18458d0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "WSACleanup",
+      "iatRva": "0x18458d8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "select",
+      "iatRva": "0x18458e0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "FreeAddrInfoExW",
+      "iatRva": "0x18458e8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "FreeAddrInfoW",
+      "iatRva": "0x18458f0"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "GetAddrInfoExW",
+      "iatRva": "0x18458f8"
+    },
+    {
+      "module": "WS2_32.dll",
+      "name": "GetAddrInfoW",
+      "iatRva": "0x1845900"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_aligned_free",
+      "iatRva": "0x1845920"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "calloc",
+      "iatRva": "0x1845928"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "free",
+      "iatRva": "0x1845930"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_set_new_mode",
+      "iatRva": "0x1845938"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_callnewh",
+      "iatRva": "0x1845940"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "malloc",
+      "iatRva": "0x1845948"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "_aligned_malloc",
+      "iatRva": "0x1845950"
+    },
+    {
+      "module": "api-ms-win-crt-heap-l1-1-0.dll",
+      "name": "realloc",
+      "iatRva": "0x1845958"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sinhf",
+      "iatRva": "0x1845978"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sqrt",
+      "iatRva": "0x1845980"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sqrtf",
+      "iatRva": "0x1845988"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "tan",
+      "iatRva": "0x1845990"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "tanf",
+      "iatRva": "0x1845998"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "tanh",
+      "iatRva": "0x18459a0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "tanhf",
+      "iatRva": "0x18459a8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sinh",
+      "iatRva": "0x18459b0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "acos",
+      "iatRva": "0x18459b8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "acosf",
+      "iatRva": "0x18459c0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "acosh",
+      "iatRva": "0x18459c8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "acoshf",
+      "iatRva": "0x18459d0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "asin",
+      "iatRva": "0x18459d8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "asinf",
+      "iatRva": "0x18459e0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "asinh",
+      "iatRva": "0x18459e8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "asinhf",
+      "iatRva": "0x18459f0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atan",
+      "iatRva": "0x18459f8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atan2",
+      "iatRva": "0x1845a00"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sinf",
+      "iatRva": "0x1845a08"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atanf",
+      "iatRva": "0x1845a10"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atanh",
+      "iatRva": "0x1845a18"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atanhf",
+      "iatRva": "0x1845a20"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "__setusermatherr",
+      "iatRva": "0x1845a28"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "cbrt",
+      "iatRva": "0x1845a30"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "cbrtf",
+      "iatRva": "0x1845a38"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "ceil",
+      "iatRva": "0x1845a40"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "ceilf",
+      "iatRva": "0x1845a48"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "cos",
+      "iatRva": "0x1845a50"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "cosf",
+      "iatRva": "0x1845a58"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "cosh",
+      "iatRva": "0x1845a60"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "coshf",
+      "iatRva": "0x1845a68"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "exp",
+      "iatRva": "0x1845a70"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "expf",
+      "iatRva": "0x1845a78"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "floor",
+      "iatRva": "0x1845a80"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "floorf",
+      "iatRva": "0x1845a88"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "fma",
+      "iatRva": "0x1845a90"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "fmaf",
+      "iatRva": "0x1845a98"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "fmod",
+      "iatRva": "0x1845aa0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "fmodf",
+      "iatRva": "0x1845aa8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "atan2f",
+      "iatRva": "0x1845ab0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "log",
+      "iatRva": "0x1845ab8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "log10",
+      "iatRva": "0x1845ac0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "log10f",
+      "iatRva": "0x1845ac8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "log2",
+      "iatRva": "0x1845ad0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "log2f",
+      "iatRva": "0x1845ad8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "logf",
+      "iatRva": "0x1845ae0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "sin",
+      "iatRva": "0x1845ae8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "modf",
+      "iatRva": "0x1845af0"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "modff",
+      "iatRva": "0x1845af8"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "pow",
+      "iatRva": "0x1845b00"
+    },
+    {
+      "module": "api-ms-win-crt-math-l1-1-0.dll",
+      "name": "powf",
+      "iatRva": "0x1845b08"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strlen",
+      "iatRva": "0x1845bd8"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "_stricmp",
+      "iatRva": "0x1845be0"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strcmp",
+      "iatRva": "0x1845be8"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strcpy",
+      "iatRva": "0x1845bf0"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "strcpy_s",
+      "iatRva": "0x1845bf8"
+    },
+    {
+      "module": "api-ms-win-crt-string-l1-1-0.dll",
+      "name": "wcsncmp",
+      "iatRva": "0x1845c00"
+    },
+    {
+      "module": "api-ms-win-crt-convert-l1-1-0.dll",
+      "name": "strtoull",
+      "iatRva": "0x1845910"
+    },
+    {
+      "module": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "__p__commode",
+      "iatRva": "0x1845bb8"
+    },
+    {
+      "module": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "_set_fmode",
+      "iatRva": "0x1845bc0"
+    },
+    {
+      "module": "api-ms-win-crt-stdio-l1-1-0.dll",
+      "name": "__stdio_common_vsnprintf_s",
+      "iatRva": "0x1845bc8"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_cexit",
+      "iatRva": "0x1845b18"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "__p___wargv",
+      "iatRva": "0x1845b20"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_seh_filter_exe",
+      "iatRva": "0x1845b28"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_set_app_type",
+      "iatRva": "0x1845b30"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "__p___argc",
+      "iatRva": "0x1845b38"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "abort",
+      "iatRva": "0x1845b40"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "terminate",
+      "iatRva": "0x1845b48"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_crt_atexit",
+      "iatRva": "0x1845b50"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_exit",
+      "iatRva": "0x1845b58"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_register_onexit_function",
+      "iatRva": "0x1845b60"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initterm_e",
+      "iatRva": "0x1845b68"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initterm",
+      "iatRva": "0x1845b70"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_get_initial_wide_environment",
+      "iatRva": "0x1845b78"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initialize_onexit_table",
+      "iatRva": "0x1845b80"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_configure_wide_argv",
+      "iatRva": "0x1845b88"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "exit",
+      "iatRva": "0x1845b90"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_c_exit",
+      "iatRva": "0x1845b98"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_initialize_wide_environment",
+      "iatRva": "0x1845ba0"
+    },
+    {
+      "module": "api-ms-win-crt-runtime-l1-1-0.dll",
+      "name": "_register_thread_local_exe_atexit_callback",
+      "iatRva": "0x1845ba8"
+    },
+    {
+      "module": "api-ms-win-crt-locale-l1-1-0.dll",
+      "name": "_configthreadlocale",
+      "iatRva": "0x1845968"
+    }
+  ],
+  "exports": [
+    {
+      "name": "BrotliDecoderAttachDictionary",
+      "rva": "0x1813490",
+      "ordinal": 1,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderCreateInstance",
+      "rva": "0x18135a0",
+      "ordinal": 2,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderDecompress",
+      "rva": "0x1813650",
+      "ordinal": 3,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderDecompressStream",
+      "rva": "0x1813720",
+      "ordinal": 4,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderDestroyInstance",
+      "rva": "0x1814c20",
+      "ordinal": 5,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderErrorString",
+      "rva": "0x1814c70",
+      "ordinal": 6,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderGetErrorCode",
+      "rva": "0x1814e20",
+      "ordinal": 7,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderHasMoreOutput",
+      "rva": "0x1814e30",
+      "ordinal": 8,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderIsFinished",
+      "rva": "0x1814e70",
+      "ordinal": 9,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderIsUsed",
+      "rva": "0x1814eb0",
+      "ordinal": 10,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderSetMetadataCallbacks",
+      "rva": "0x1814ed0",
+      "ordinal": 11,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderSetParameter",
+      "rva": "0x1814ef0",
+      "ordinal": 12,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderTakeOutput",
+      "rva": "0x1814f40",
+      "ordinal": 13,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDecoderVersion",
+      "rva": "0x17c91f0",
+      "ordinal": 14,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDefaultAllocFunc",
+      "rva": "0x182ea20",
+      "ordinal": 15,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliDefaultFreeFunc",
+      "rva": "0x182ea30",
+      "ordinal": 16,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderAttachPreparedDictionary",
+      "rva": "0x17c7d20",
+      "ordinal": 17,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderCompress",
+      "rva": "0x17c7f20",
+      "ordinal": 18,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderCompressStream",
+      "rva": "0x17c84d0",
+      "ordinal": 19,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderCreateInstance",
+      "rva": "0x17c8c20",
+      "ordinal": 20,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderDestroyInstance",
+      "rva": "0x17c8de0",
+      "ordinal": 21,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderDestroyPreparedDictionary",
+      "rva": "0x17c8f50",
+      "ordinal": 22,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderHasMoreOutput",
+      "rva": "0x17c8fc0",
+      "ordinal": 23,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderIsFinished",
+      "rva": "0x17c8fd0",
+      "ordinal": 24,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderMaxCompressedSize",
+      "rva": "0x17c8ff0",
+      "ordinal": 25,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderPrepareDictionary",
+      "rva": "0x17c9020",
+      "ordinal": 26,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderSetParameter",
+      "rva": "0x17c90a0",
+      "ordinal": 27,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderTakeOutput",
+      "rva": "0x17c9180",
+      "ordinal": 28,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliEncoderVersion",
+      "rva": "0x17c91f0",
+      "ordinal": 29,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliGetDictionary",
+      "rva": "0x182ea40",
+      "ordinal": 30,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliGetTransforms",
+      "rva": "0x182ea50",
+      "ordinal": 31,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliSetDictionaryData",
+      "rva": "0x1787de0",
+      "ordinal": 32,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliSharedDictionaryAttach",
+      "rva": "0x182ee50",
+      "ordinal": 33,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliSharedDictionaryCreateInstance",
+      "rva": "0x182ee80",
+      "ordinal": 34,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliSharedDictionaryDestroyInstance",
+      "rva": "0x182ef60",
+      "ordinal": 35,
+      "forwarder": null
+    },
+    {
+      "name": "BrotliTransformDictionaryWord",
+      "rva": "0x182ea60",
+      "ordinal": 36,
+      "forwarder": null
+    },
+    {
+      "name": "DotNetRuntimeDebugHeader",
+      "rva": "0xfbdb710",
+      "ordinal": 37,
+      "forwarder": null
+    },
+    {
+      "name": "_kBrotliContextLookupTable",
+      "rva": "0xf678e00",
+      "ordinal": 38,
+      "forwarder": null
+    },
+    {
+      "name": "_kBrotliPrefixCodeRanges",
+      "rva": "0xf697960",
+      "ordinal": 39,
+      "forwarder": null
+    }
+  ]
+}
