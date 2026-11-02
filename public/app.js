@@ -6,7 +6,9 @@ const catalogs = ['Types.json', 'Imports.json', 'Functions.json', 'FieldAccesses
 const icons = {hpp:'C++',cs:'C#',json:'{}',txt:'≡'};
 const escape = text => text.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function highlight(text, query) {
-  const tokens = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|\b0x[0-9a-f]+\b|\b\d+(?:\.\d+)?\b|^\s*#\w+[^\n]*|\b(?:namespace|inline|constexpr|public|static|class|const|ulong|include|true|false|null|std|uintptr_t)\b/gim;
+  const tokens = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|^\s*#\w+[^\n]*|\b0x[0-9a-f]+\b|\b\d+(?:\.\d+)?(?:e[+-]?\d+)?\b|\b[A-Za-z_]\w*\b|::|->|[{}()[\];,.<>+*/%=&|!?:~-]/gim;
+  const keywords = new Set('namespace inline constexpr public private protected static class struct const return if else for while switch case break continue try catch throw using new delete sizeof static_cast reinterpret_cast const_cast noexcept virtual override template typename auto void true false null nullptr'.split(' '));
+  const types = new Set('bool int double float char long short unsigned signed size_t uintptr_t uint32_t uint64_t ulong string Address HWND DWORD Position'.split(' '));
   const fragments=[];let end=0;
   const mark = s => {
     if(!query) return escape(s);
@@ -16,7 +18,8 @@ function highlight(text, query) {
   };
   for(const m of text.matchAll(tokens)) {
     fragments.push(mark(text.slice(end,m.index)));
-    const t=m[0];const cls=t.startsWith('/*')||t.startsWith('//')?'comment':t.startsWith('"')?'string':/^\s*#/.test(t)?'directive':/^(0x|\d)/i.test(t)?'number':'keyword';
+    const t=m[0], tail=text.slice(m.index+t.length);
+    const cls=t.startsWith('/*')||t.startsWith('//')?'comment':/^['"]/.test(t)?(/^\s*:/.test(tail)?'property':'string'):/^\s*#/.test(t)?'directive':/^(0x|\d)/i.test(t)?'number':keywords.has(t)?'keyword':types.has(t)?'type':/^\s*\(/.test(tail)?'function':/^[A-Z][A-Z_0-9]+$/.test(t)?'constant':/^[A-Z]/.test(t)?'type':/^\s*::/.test(tail)?'namespace':/^[A-Za-z_]/.test(t)?'variable':'operator';
     fragments.push(...t.split('\n').flatMap((line,i)=>[i?'\n':'',`<span class="token-${cls}">${mark(line)}</span>`]));end=m.index+t.length;
   }
   fragments.push(mark(text.slice(end)));return fragments.join('');
@@ -57,10 +60,13 @@ $('#copy').addEventListener('click',async()=>{const text=currentText;try{await n
   $('#hash').textContent=m.sha256;buttons(formats,'#offset-files');buttons(catalogs,'#catalog-files');await select('Offsets.hpp');
 }catch{$('#build').textContent='Snapshot unavailable';$('#code').textContent='Start the local server with start.cmd, then reload this page.';}})();
 
-const autoplayExample = "// Aethra: server/features/autoplay/AutoplayController.cpp\n// Relative aiming only. No trajectory planning or humanization.\n// Requires the surrounding controller and input backend.\n// Gain converts game coordinates to relative mouse counts.\n// The paused-map SDK does not supply a live gameplay clock.\n\nbool AutoplayController::MoveTo(Position point, HWND window, DWORD pid, Clock::time_point now) {\n    const double x = (point.x - position_.x) * snapshot_.effectiveGainX.value_or(0) + residualX_;\n    const double y = (point.y - position_.y) * snapshot_.effectiveGainY.value_or(0) + residualY_;\n    if (!std::isfinite(x) || !std::isfinite(y) || x < INT_MIN + 1.0 || x > INT_MAX - 1.0 ||\n        y < INT_MIN + 1.0 || y > INT_MAX - 1.0) {\n        Fail(\"Relative movement overflow\");\n        return false;\n    }\n    const int dx = static_cast<int>(std::lround(x)), dy = static_cast<int>(std::lround(y));\n    if (dx || dy) {\n        if (snapshot_.settings.manualKey && input_->KeyDown(snapshot_.settings.manualKey))\n            return false;\n        if (input_->ForegroundFor(pid) != window) {\n            Suspend(\"Waiting for Rhythia\", now);\n            return false;\n        }\n        if (!input_->MoveRelative(dx, dy, window, pid)) {\n            if (input_->ForegroundFor(pid) != window)\n                Suspend(\"Waiting for Rhythia\", now);\n            else\n                Fail(input_->Error());\n            return false;\n        }\n    }\n    residualX_ = x - dx;\n    residualY_ = y - dy;\n    position_ = point;\n    return true;\n}";
+const autoplayExample = "bool AutoplayController::MoveTo(Position point, HWND window, DWORD pid, Clock::time_point now) {\n    const double x = (point.x - position_.x) * snapshot_.effectiveGainX.value_or(0) + residualX_;\n    const double y = (point.y - position_.y) * snapshot_.effectiveGainY.value_or(0) + residualY_;\n    if (!std::isfinite(x) || !std::isfinite(y) || x < INT_MIN + 1.0 || x > INT_MAX - 1.0 ||\n        y < INT_MIN + 1.0 || y > INT_MAX - 1.0) {\n        Fail(\"Relative movement overflow\");\n        return false;\n    }\n    const int dx = static_cast<int>(std::lround(x)), dy = static_cast<int>(std::lround(y));\n    if (dx || dy) {\n        if (snapshot_.settings.manualKey && input_->KeyDown(snapshot_.settings.manualKey))\n            return false;\n        if (input_->ForegroundFor(pid) != window) {\n            Suspend(\"Waiting for Rhythia\", now);\n            return false;\n        }\n        if (!input_->MoveRelative(dx, dy, window, pid)) {\n            if (input_->ForegroundFor(pid) != window)\n                Suspend(\"Waiting for Rhythia\", now);\n            else\n                Fail(input_->Error());\n            return false;\n        }\n    }\n    residualX_ = x - dx;\n    residualY_ = y - dy;\n    position_ = point;\n    return true;\n}";
 $('#autoplay-example').addEventListener('click',()=>{
   ++requestId; currentName='AutoplayController::MoveTo'; currentText=autoplayExample;
   document.querySelectorAll('.file-button').forEach(b=>b.setAttribute('aria-pressed',String(b.id==='autoplay-example')));
-  $('#filename').textContent=currentName; $('#search').value=''; $('#notice').textContent='Aethra source excerpt. Display only; surrounding dependencies are not included.';
+  $('#filename').textContent=currentName; $('#search').value=''; $('#notice').textContent='';
   $('#download').hidden=true; $('#copy').hidden=true; render(); $('.code-scroll').scrollTop=0;
 });
+
+$('#wrap-code').addEventListener('click',()=>{const active=$('.editor').classList.toggle('wrap-code');$('#wrap-code').setAttribute('aria-pressed',String(active));});
+$('#expand-code').addEventListener('click',()=>{const active=$('.editor').classList.toggle('expanded');$('#expand-code').setAttribute('aria-pressed',String(active));$('#expand-code').textContent=active?'Collapse':'Expand';});
