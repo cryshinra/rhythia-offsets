@@ -33,3 +33,15 @@ Tools: Ghidra 12.1.3 for the native audit, Capstone 5.0.7 for disassembly, and p
 Fredoka is distributed under the included SIL Open Font License. The avatar was supplied by the project owner and edited to remove its background. No game executable or game media is included.
 
 Tool logos identify the tools used; they do not imply endorsement. The Ghidra logo is from the NSA Ghidra repository (Apache 2.0, license included). The Capstone logo is from the official Capstone website. The pefile file pictogram is a local SVG.
+
+## Standalone autoplay example
+
+`public/downloads/Autoplay.cpp` contains the reader, build profile and direct
+relative-input loop in one C++20 source. Download `Autoplay-source.zip`, install
+Visual Studio Build Tools with Desktop development with C++, then run
+`build-autoplay.cmd`. F8 toggles input; F10 exits. Input starts disabled.
+
+Compilation with MSVC x64 `/W4 /WX` and 11 interpolation checks pass. The current
+local map exposes an audio type that the existing profile does not support,
+so its timer is unavailable and input stays suspended. This is an experimental
+source example, not a verified ready-to-play binary. See `Autoplay-README.txt`.
