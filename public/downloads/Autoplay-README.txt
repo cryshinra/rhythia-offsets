@@ -19,14 +19,19 @@ It reuses the memory layout and clock calculations from the existing client,
 with direct linear movement and ordinary relative SendInput. No humanization.
 It does not inject code or write game memory. A different build is rejected.
 
-Validation: x64 compilation and interpolation fixtures. Live scoring, input
-latency and full-map accuracy have not been validated for this standalone
-example. Simultaneous notes at different positions cannot all be hit by a
-single center-following cursor. Pauses and seeks restart from the read cursor.
+Validation (2026-11-02): MSVC x64 /W4 /WX build and 11 interpolation checks pass.
+A 12-second local input test recorded 5,105 samples with no timer reversals or
+input errors. All 241 nearest-to-note cursor samples were within the read hit
+radius (maximum distance 0.061 game units). This measures captured coordinates,
+not the game's score, and is not a full-map or every-map accuracy guarantee.
+
+Two audio layouts are supported: a direct float position and a separate clock.
+The reader matches the native getter at RVA 0x4E34E0 and applies the timing
+offset used by the chart-time function at RVA 0x4E5C60. Movement uses a high-
+resolution waitable timer and one measured clock step of input lead.
+
+Spin mode and replay playback are unsupported. Simultaneous notes at different
+positions cannot all be hit by a single center-following cursor. Build and type
+checks remain enabled. There is no stealth, bypass or humanization feature.
 
 License: MIT. Keep Autoplay-LICENSE.txt with copies of this source.
-
-Current runtime check (2026-11-02): 867 notes and relative cursor read correctly,
-but the audio object type differs from the profile. Timer resolution fails and
-the example will not move the cursor in this state. It is not a verified
-ready-to-play release. The audio chain needs further validation.

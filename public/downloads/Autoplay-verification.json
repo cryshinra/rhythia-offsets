@@ -1,0 +1,23 @@
+{
+  "samples": 5105,
+  "firstTime": -28.0,
+  "lastTime": 11364.53223,
+  "backwardSteps": 0,
+  "inputErrors": "",
+  "sampledNotes": 241,
+  "withinRadius": 241,
+  "commonNotes": 137,
+  "commonWithinRadius": 137,
+  "maxNoteDistance": 0.060988775108098206,
+  "scope": "Nearest captured cursor sample, not a game scoring result",
+  "build": "26184811",
+  "date": "2026-11-02",
+  "staticEvidence": {
+    "audioGetterRva": "0x4E34E0",
+    "chartTimeRva": "0x4E5C60",
+    "timingOffsetRva": "0x4EBD70",
+    "directAudioType": "0xEC7D900",
+    "directPosition": "0x14",
+    "directDuration": "0x0C"
+  }
+}

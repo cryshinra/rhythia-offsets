@@ -39,7 +39,7 @@ namespace Pause {
 inline constexpr uintptr_t Active = 0x60;
 }
 namespace Audio {
-inline constexpr uintptr_t Clock = 0x10;
+inline constexpr uintptr_t Clock = 0x10, DirectDuration = 0x0C, DirectPosition = 0x14;
 }
 namespace Clock {
 inline constexpr size_t SnapshotSize = 0xD8;
@@ -84,6 +84,7 @@ inline constexpr char ExecutableSha256[] = "6dff318cd3afd3ccfcaf659f1c142e3182fa
 inline constexpr uint32_t TimeDateStamp = 0x6ADCDA47, ImageSize = 0x0FF78000;
 inline constexpr uintptr_t Root = 0x0FB3AC50, AppType = 0x0EC56128, SceneType = 0x0EC69550;
 inline constexpr uintptr_t MapType = 0x0EC73CB8, ManagerType = 0x0EC698C0, CursorType = 0x0EC692B0;
+inline constexpr uintptr_t DirectAudioType = 0x0EC7D900;
 inline constexpr uintptr_t AudioType = 0x0EC7DCE0, ClockType = 0x0EC7D720, PauseType = 0x0EC69500;
 inline constexpr uintptr_t NotesType = 0x0F3EDE88, PositionsType = 0x0F3FE038, StringType = 0x0ECB4710;
 inline constexpr uintptr_t SignatureRva = 0x004EBD70, Signature2Rva = 0x004EB130;
@@ -385,36 +386,48 @@ std::optional<double> RhythiaReader::GetTimer() const {
     if (!replay || *replay)
         return std::nullopt;
     const auto audio = Pointer(*scene, offsets::Scene::Audio);
-    if (!audio || !*audio || !Type(*audio, RhythiaProfile::AudioType)) {
-        error_ = "Unsupported audio layout: timer unavailable";
+    if (!audio || !*audio) return std::nullopt;
+    double value{}, duration{};
+    int64_t anchor{};
+    std::optional<uintptr_t> clock;
+    if (Type(*audio, RhythiaProfile::DirectAudioType)) {
+        const auto position = memory_.Read<float>(*audio + offsets::Audio::DirectPosition);
+        const auto length = memory_.Read<float>(*audio + offsets::Audio::DirectDuration);
+        if (!position || !length || !Finite(*position) || !Finite(*length) || *length < 0)
+            return std::nullopt;
+        value = *position;
+        duration = *length;
+    } else if (Type(*audio, RhythiaProfile::AudioType)) {
+        clock = Pointer(*audio, offsets::Audio::Clock);
+        if (!clock || !*clock || !Type(*clock, RhythiaProfile::ClockType))
+            return std::nullopt;
+        std::array<std::byte, offsets::Clock::SnapshotSize> data{};
+        if (!memory_.ReadBytes(*clock, data.data(), data.size()))
+            return std::nullopt;
+        duration = Field<double>(data, offsets::Clock::Duration);
+        value = Field<double>(data, offsets::Clock::Position);
+        anchor = Field<int64_t>(data, offsets::Clock::Anchor);
+        if (Field<uint8_t>(data, offsets::Clock::InterpolationEnabled) &&
+            !Field<uint8_t>(data, offsets::Clock::InterpolationBlocked) && anchor &&
+            Field<double>(data, offsets::Clock::RunningRate) > 0) {
+            LARGE_INTEGER counter{};
+            if (!QueryPerformanceCounter(&counter))
+                return std::nullopt;
+            const double origin = Field<double>(data, offsets::Clock::Origin),
+                         rate = Field<double>(data, offsets::Clock::Rate),
+                         cap = Field<double>(data, offsets::Clock::Cap);
+            if (!Finite(origin) || !Finite(rate, 1e3) || rate <= 0 || !Finite(cap))
+                return std::nullopt;
+            value = std::min(origin + static_cast<double>(std::max<int64_t>(0, counter.QuadPart - anchor)) * rate,
+                             cap);
+        }
+        if (!Finite(value) || !Finite(duration) || duration < 0)
+            return std::nullopt;
+        value = std::clamp(value, 0.0, duration);
+    } else {
+        error_ = "Unsupported audio object type";
         return std::nullopt;
     }
-    const auto clock = Pointer(*audio, offsets::Audio::Clock);
-    if (!clock || !*clock || !Type(*clock, RhythiaProfile::ClockType))
-        return std::nullopt;
-    std::array<std::byte, offsets::Clock::SnapshotSize> data{};
-    if (!memory_.ReadBytes(*clock, data.data(), data.size()))
-        return std::nullopt;
-    const double duration = Field<double>(data, offsets::Clock::Duration);
-    double value = Field<double>(data, offsets::Clock::Position);
-    const auto anchor = Field<int64_t>(data, offsets::Clock::Anchor);
-    if (Field<uint8_t>(data, offsets::Clock::InterpolationEnabled) &&
-        !Field<uint8_t>(data, offsets::Clock::InterpolationBlocked) && anchor &&
-        Field<double>(data, offsets::Clock::RunningRate) > 0) {
-        LARGE_INTEGER counter{};
-        if (!QueryPerformanceCounter(&counter))
-            return std::nullopt;
-        const double origin = Field<double>(data, offsets::Clock::Origin),
-                     rate = Field<double>(data, offsets::Clock::Rate),
-                     cap = Field<double>(data, offsets::Clock::Cap);
-        if (!Finite(origin) || !Finite(rate, 1e3) || rate <= 0 || !Finite(cap))
-            return std::nullopt;
-        value = std::min(origin + static_cast<double>(std::max<int64_t>(0, counter.QuadPart - anchor)) * rate,
-                         cap);
-    }
-    if (!Finite(value) || !Finite(duration) || duration < 0)
-        return std::nullopt;
-    value = std::clamp(value, 0.0, duration);
     const auto map = Pointer(*scene, offsets::Scene::Map),
                settingsOwner = Pointer(*scene, offsets::Scene::SettingsOwner);
     const auto settings =
@@ -453,8 +466,9 @@ std::optional<double> RhythiaReader::GetTimer() const {
     }
     const float chart = static_cast<float>(value) -
                         (static_cast<float>(std::clamp<int64_t>(offset, INT32_MIN, INT32_MAX)) + correction);
-    if (Scene() != scene || Pointer(*audio, offsets::Audio::Clock) != clock ||
-        memory_.Read<int64_t>(*clock + offsets::Clock::Anchor) != anchor || !Finite(chart))
+    if (Scene() != scene || Pointer(*scene, offsets::Scene::Audio) != audio ||
+        (clock && (Pointer(*audio, offsets::Audio::Clock) != clock ||
+                   memory_.Read<int64_t>(*clock + offsets::Clock::Anchor) != anchor)) || !Finite(chart))
         return std::nullopt;
     return static_cast<double>(chart);
 }
@@ -620,6 +634,18 @@ std::string RhythiaReader::GetTitle(uintptr_t map) const {
     return result;
 }
 
+class TickWait {
+    HANDLE timer_ = CreateWaitableTimerExW(nullptr, nullptr, 0x2, TIMER_MODIFY_STATE | SYNCHRONIZE);
+public:
+    ~TickWait() { if (timer_) CloseHandle(timer_); }
+    void wait() const {
+        LARGE_INTEGER due{};
+        due.QuadPart = -20000;
+        if (timer_ && SetWaitableTimer(timer_, &due, 0, nullptr, nullptr, FALSE))
+            WaitForSingleObject(timer_, INFINITE);
+        else Sleep(2);
+    }
+};
 struct Point { double x{}, y{}; };
 Point Blend(Point a, Point b, double t) {
     t = std::clamp(t, 0.0, 1.0);
@@ -710,7 +736,8 @@ int main(int argc, char** argv) {
     NotesSample cached{};
     std::vector<RHCNote> notes;
     Point position{}, residual{}, start{};
-    double startTime = 0, lastTime = 0;
+    double startTime = 0, lastTime = 0, leadMs = 0;
+    TickWait tick;
     uintptr_t cursorIdentity{};
     while (process.IsAttached() && !(GetAsyncKeyState(VK_F10) & 0x8000)) {
         const bool pressed = (GetAsyncKeyState(VK_F8) & 0x8000) != 0;
@@ -752,10 +779,13 @@ int main(int argc, char** argv) {
             position = start = {cursor->x, cursor->y};
             residual = {};
             startTime = *time;
+            leadMs = 0;
             synchronized = true;
             cursorIdentity = cursor->identity;
         }
-        auto target = Aim(notes, *time, startTime, start);
+        const double step = *time - lastTime;
+        if (step > 0 && step < 100) leadMs = std::clamp(step, 0.0, 32.0);
+        auto target = Aim(notes, *time + leadMs, startTime, start);
         target.x = std::clamp(target.x, cursor->minCoordinate, cursor->maxCoordinate);
         target.y = std::clamp(target.y, cursor->minCoordinate, cursor->maxCoordinate);
         if (!Move(target, position, residual, *cursor, process.GetProcessId())) {
@@ -763,7 +793,7 @@ int main(int argc, char** argv) {
             std::cerr << "Input stopped. Refocus the game and press F8 to retry.\n";
         }
         lastTime = *time;
-        Sleep(2);
+        tick.wait();
     }
     return 0;
 }

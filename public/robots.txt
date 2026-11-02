@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rhythia-offsets.vercel.app/sitemap.xml

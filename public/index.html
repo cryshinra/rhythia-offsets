@@ -3,37 +3,53 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <title>Rhythia offsets - crychinra</title>
-  <meta name="description" content="Version-pinned Rhythia offsets, native address catalogs and readable downloads by cryshinra.">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css"><script src="app.js" defer></script>
+  <title>Rhythia offsets, autoplay source &amp; SDK | cryshinra</title>
+  <meta name="description" content="Rhythia offsets, C++ autoplay source and a read-only SDK for Windows. Browse versioned addresses, inspect code and build the local client example.">
+  <link rel="canonical" href="https://rhythia-offsets.vercel.app/">
+  <link rel="alternate" hreflang="en" href="https://rhythia-offsets.vercel.app/">
+  <link rel="alternate" hreflang="ru" href="https://rhythia-offsets.vercel.app/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://rhythia-offsets.vercel.app/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rhythia offsets">
+  <meta property="og:title" content="Rhythia offsets, autoplay source &amp; SDK">
+  <meta property="og:description" content="Versioned offsets and buildable C++ source for Rhythia on Windows.">
+  <meta property="og:url" content="https://rhythia-offsets.vercel.app/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:image" content="https://rhythia-offsets.vercel.app/assets/me.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rhythia offsets &amp; autoplay source">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Rhythia offsets", "url": "https://rhythia-offsets.vercel.app/", "inLanguage": ["en", "ru"], "author": {"@type": "Person", "name": "cryshinra"}}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 </head>
 <body>
   <main class="layout">
     <aside class="identity" aria-label="About the author">
-      <div class="portrait"><div class="halo"></div><img src="assets/me.png" alt="crychinra's illustrated avatar" width="1024" height="1024"></div>
-      <div class="signature"><span class="tiny-cross" aria-hidden="true">✧</span><h1>crychinra</h1><p>Reverse engineer &amp; developer</p></div>
+      <div class="portrait"><div class="halo"></div><img src="/assets/me.png" alt="crychinra's illustrated avatar" width="1024" height="1024"></div>
+      <div class="signature"><span class="tiny-cross" aria-hidden="true">✧</span><p class="author-name">crychinra</p><p>Reverse engineer &amp; developer</p></div>
     </aside>
     <section class="workspace" aria-label="Rhythia offset files">
-      <div class="intro"><div class="eyebrow"><span class="status-dot"></span> RHYTHIA / WINDOWS X64</div><h2>Under the hood<span>.</span></h2><p>Offsets, layouts and source tools for Rhythia.<br>Pick a file. Read the code. Build something.</p></div>
+      <div class="language-links"><a href="/" lang="en" aria-current="page">EN</a><a href="/ru/" lang="ru">RU</a></div><div class="intro"><div class="eyebrow"><span class="status-dot"></span> RHYTHIA / WINDOWS X64</div><h1>Rhythia offsets<span>.</span></h1><p>Offsets, layouts and source tools for Rhythia.<br>Pick a file. Read the code. Build something.</p></div>
       <div class="build-row"><span class="build-badge" id="build">Loading snapshot…</span><span id="snapshot-date"></span></div>
       <div class="toolchain" aria-label="Analysis tools">
         <span class="toolchain-label">Tools</span>
-        <a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer" title="Ghidra 12.1.3 - native analysis audit (incomplete)"><img src="assets/ghidra.png" alt="" width="24" height="24">Ghidra <small>audit</small></a>
-        <a href="https://www.capstone-engine.org/" target="_blank" rel="noopener noreferrer" title="Capstone 5.0.7 - disassembly"><img src="assets/capstone.png" alt="" width="21" height="21">Capstone</a>
+        <a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer" title="Ghidra 12.1.3 - native analysis audit (incomplete)"><img src="/assets/ghidra.png" alt="" width="24" height="24">Ghidra <small>audit</small></a>
+        <a href="https://www.capstone-engine.org/" target="_blank" rel="noopener noreferrer" title="Capstone 5.0.7 - disassembly"><img src="/assets/capstone.png" alt="" width="21" height="21">Capstone</a>
         <a href="https://github.com/erocarrera/pefile" target="_blank" rel="noopener noreferrer" title="pefile 2024.8.26 - PE tables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>pefile</a>
       </div>
       <div class="file-library"><div class="library-heading"><span>FILE EXPLORER</span><span>01 / REFERENCE</span></div><div class="file-section"><h3>Offsets <span id="entry-count"></span></h3><div class="file-buttons" id="offset-files" role="group" aria-label="Offset formats"></div></div>
       <div class="file-section catalog-section"><h3>Native catalogs</h3><div class="file-buttons" id="catalog-files" role="group" aria-label="Native catalogs"></div></div>
-      </div><div class="resources"><a class="resource-card" href="downloads/RhythiaSDK.zip" download><span class="resource-icon">{ }</span><span><strong>Read-only SDK</strong><small>C++17 / headers, source &amp; tests</small></span><span class="resource-arrow">↗</span></a><button class="resource-card file-button" id="autoplay-example" aria-pressed="false"><span class="resource-icon">&gt;_</span><span><strong>Direct autoplay</strong><small>C++20 / standalone source</small></span><span class="resource-arrow">↗</span></button></div>
-      <div id="example-guide" class="example-guide" hidden><div><span class="eyebrow">BUILD &amp; RUN</span><h3>One source. One command.</h3><p>Install Visual Studio Build Tools with Desktop development with C++, extract the source bundle and run <code>build-autoplay.cmd</code>.</p><p>Relative cursor mode. <kbd>F8</kbd> toggle · <kbd>F10</kbd> exit. Starts disabled.</p><p class="validation-note">Experimental: builds and passes fixtures. The current audio layout is not yet supported; gameplay input waits for a valid timer.</p></div><a href="downloads/Autoplay-source.zip" download class="primary-link">Get source bundle ↓</a></div>
+      </div><div class="resources"><a class="resource-card" href="/downloads/RhythiaSDK.zip" download><span class="resource-icon">{ }</span><span><strong>Read-only SDK</strong><small>C++17 / headers, source &amp; tests</small></span><span class="resource-arrow">↗</span></a><button class="resource-card file-button" id="autoplay-example" aria-pressed="false"><span class="resource-icon">&gt;_</span><span><strong>Direct autoplay</strong><small>C++20 / standalone source</small></span><span class="resource-arrow">↗</span></button></div>
+      <div id="example-guide" class="example-guide" hidden><div><span class="eyebrow">BUILD &amp; RUN</span><h3>One source. One command.</h3><p>Install Visual Studio Build Tools with Desktop development with C++, extract the source bundle and run <code>build-autoplay.cmd</code>.</p><p>Relative cursor mode. <kbd>F8</kbd> toggle · <kbd>F10</kbd> exit. Starts disabled.</p><p class="validation-note">Build 26184811. Compiled and tested on a local map: timer, relative input and 241 sampled note positions verified.</p></div><a href="/downloads/Autoplay-source.zip" download class="primary-link">Get source bundle ↓</a></div>
       <div class="editor" aria-label="File viewer">
-        <div class="editor-toolbar"><div class="file-title"><span class="file-mark" aria-hidden="true">{ }</span><span id="filename">Offsets.hpp</span></div><div class="editor-actions"><button id="wrap-code" aria-pressed="false" title="Toggle line wrapping">Wrap</button><button id="expand-code" aria-pressed="false" title="Expand code viewer">Expand</button><button id="copy" aria-label="Copy full file" title="Copy full file">Copy</button><a id="download" href="downloads/Offsets.hpp" download="Offsets.hpp">Download <span aria-hidden="true">↓</span></a></div></div>
+        <div class="editor-toolbar"><div class="file-title"><span class="file-mark" aria-hidden="true">{ }</span><span id="filename">Offsets.hpp</span></div><div class="editor-actions"><button id="wrap-code" aria-pressed="false" title="Toggle line wrapping">Wrap</button><button id="expand-code" aria-pressed="false" title="Expand code viewer">Expand</button><button id="copy" aria-label="Copy full file" title="Copy full file">Copy</button><a id="download" href="/downloads/Offsets.hpp" download="Offsets.hpp">Download <span aria-hidden="true">↓</span></a></div></div>
         <div class="search-row"><label for="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><input id="search" type="search" placeholder="Find a name or address…" autocomplete="off" spellcheck="false"></label><span id="matches" aria-live="polite"></span></div>
         <div class="code-scroll" tabindex="0" aria-label="Scrollable source code"><pre id="code"><code>Loading file…</code></pre></div>
         <div class="editor-status"><span id="file-info">UTF-8</span><span id="preview-note">Read-only</span></div>
       </div>
       <div class="usage"><h3>A quick note</h3><p>Match your game build and EXE hash first. Add an RVA to the module base; add a field offset to its object pointer. Re-check after every update.</p><details><summary>Coverage &amp; verification <span aria-hidden="true">+</span></summary><p id="coverage"></p><p id="validation"></p><p id="catalog-counts"></p><p id="analysis-status"></p><p class="hash-label">EXE SHA-256 <code id="hash"></code></p></details></div>
+      <section class="search-info" aria-label="About these tools"><h2>Rhythia autoplay, offsets and SDK</h2><p>Browse Windows x64 memory layouts and native addresses, or download the C++ source. Every offset set is tied to a specific Rhythia build.</p><details><summary>How do I build the Rhythia autoplay example?</summary><p>Open Direct autoplay, download the source bundle and run build-autoplay.cmd with Visual Studio C++ Build Tools installed. The file includes its own memory reader, timing logic and relative cursor input.</p></details><details><summary>Is this a Rhythia cheat?</summary><p>The autoplay example automates cursor movement using client-side game data. This site publishes its source and the offsets it uses. The read-only SDK separately provides map inspection without controlling the cursor.</p></details><details><summary>Will these offsets work after a game update?</summary><p>Check the build and executable hash. RVAs are relative to the module base; field offsets are relative to an object. A changed build needs a fresh verification.</p></details></section>
       <p class="domain-note">too lazy to buy a domain for this shit. sorry about the .vercel.app lol.<br><span>secure your damn game better.</span></p>
       <p class="credit">powered by cryshinra <span aria-hidden="true">✦</span></p>
       <p class="notice" role="status" id="notice"></p>

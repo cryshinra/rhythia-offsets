@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Оффсеты Rhythia, автоплей и исходники чита | cryshinra</title>
+  <meta name="description" content="Оффсеты Ритии (Rhythia), исходники автоплея и чита на C++, SDK для Windows. Просмотр кода, адресов памяти и локальная сборка примера.">
+  <link rel="canonical" href="https://rhythia-offsets.vercel.app/ru/">
+  <link rel="alternate" hreflang="en" href="https://rhythia-offsets.vercel.app/">
+  <link rel="alternate" hreflang="ru" href="https://rhythia-offsets.vercel.app/ru/">
+  <link rel="alternate" hreflang="x-default" href="https://rhythia-offsets.vercel.app/">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rhythia offsets">
+  <meta property="og:title" content="Оффсеты Rhythia и исходники автоплея">
+  <meta property="og:description" content="Оффсеты под конкретную сборку Ритии и исходники автоплея на C++ для Windows.">
+  <meta property="og:url" content="https://rhythia-offsets.vercel.app/ru/">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:image" content="https://rhythia-offsets.vercel.app/assets/me.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rhythia offsets &amp; autoplay source">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Rhythia offsets", "url": "https://rhythia-offsets.vercel.app/", "inLanguage": ["en", "ru"], "author": {"@type": "Person", "name": "cryshinra"}}</script>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <aside class="identity" aria-label="About the author">
+      <div class="portrait"><div class="halo"></div><img src="/assets/me.png" alt="crychinra's illustrated avatar" width="1024" height="1024"></div>
+      <div class="signature"><span class="tiny-cross" aria-hidden="true">✧</span><p class="author-name">crychinra</p><p>Реверс-инженер и разработчик</p></div>
+    </aside>
+    <section class="workspace" aria-label="Rhythia offset files">
+      <div class="language-links"><a href="/" lang="en">EN</a><a href="/ru/" lang="ru" aria-current="page">RU</a></div><div class="intro"><div class="eyebrow"><span class="status-dot"></span> RHYTHIA / WINDOWS X64</div><h1>Оффсеты Rhythia<span>.</span></h1><p>Оффсеты, структуры памяти и исходники для Ритии.<br>Выбери файл, изучи код и собери локально.</p></div>
+      <div class="build-row"><span class="build-badge" id="build">Loading snapshot…</span><span id="snapshot-date"></span></div>
+      <div class="toolchain" aria-label="Analysis tools">
+        <span class="toolchain-label">Tools</span>
+        <a href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener noreferrer" title="Ghidra 12.1.3 - native analysis audit (incomplete)"><img src="/assets/ghidra.png" alt="" width="24" height="24">Ghidra <small>audit</small></a>
+        <a href="https://www.capstone-engine.org/" target="_blank" rel="noopener noreferrer" title="Capstone 5.0.7 - disassembly"><img src="/assets/capstone.png" alt="" width="21" height="21">Capstone</a>
+        <a href="https://github.com/erocarrera/pefile" target="_blank" rel="noopener noreferrer" title="pefile 2024.8.26 - PE tables"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h8l4 4v16H6zM14 2v5h5"/><path d="M9 11h6M9 15h6M9 19h4"/></svg>pefile</a>
+      </div>
+      <div class="file-library"><div class="library-heading"><span>ФАЙЛЫ</span><span>01 / СПРАВОЧНИК</span></div><div class="file-section"><h3>Оффсеты <span id="entry-count"></span></h3><div class="file-buttons" id="offset-files" role="group" aria-label="Offset formats"></div></div>
+      <div class="file-section catalog-section"><h3>Нативные каталоги</h3><div class="file-buttons" id="catalog-files" role="group" aria-label="Native catalogs"></div></div>
+      </div><div class="resources"><a class="resource-card" href="/downloads/RhythiaSDK.zip" download><span class="resource-icon">{ }</span><span><strong>SDK для чтения</strong><small>C++17 / исходники и тесты</small></span><span class="resource-arrow">↗</span></a><button class="resource-card file-button" id="autoplay-example" aria-pressed="false"><span class="resource-icon">&gt;_</span><span><strong>Автоплей</strong><small>C++20 / отдельный исходник</small></span><span class="resource-arrow">↗</span></button></div>
+      <div id="example-guide" class="example-guide" hidden><div><span class="eyebrow">СБОРКА И ЗАПУСК</span><h3>Один исходник. Одна команда.</h3><p>Установи Visual Studio Build Tools с компонентом Desktop development with C++, распакуй архив и запусти <code>build-autoplay.cmd</code>.</p><p>Относительный режим курсора. <kbd>F8</kbd> включение · <kbd>F10</kbd> выход. При запуске ввод выключен.</p><p class="validation-note">Сборка 26184811. Проверено на локальной карте: таймер, относительный ввод и 241 замер позиции у нот.</p></div><a href="/downloads/Autoplay-source.zip" download class="primary-link">Скачать исходники ↓</a></div>
+      <div class="editor" aria-label="File viewer">
+        <div class="editor-toolbar"><div class="file-title"><span class="file-mark" aria-hidden="true">{ }</span><span id="filename">Offsets.hpp</span></div><div class="editor-actions"><button id="wrap-code" aria-pressed="false" title="Toggle line wrapping">Перенос</button><button id="expand-code" aria-pressed="false" title="Expand code viewer">Развернуть</button><button id="copy" aria-label="Copy full file" title="Copy full file">Копировать</button><a id="download" href="/downloads/Offsets.hpp" download="Offsets.hpp">Скачать <span aria-hidden="true">↓</span></a></div></div>
+        <div class="search-row"><label for="search"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><circle cx="10" cy="10" r="6"></circle><path d="m15 15 5 5"></path></svg><input id="search" type="search" placeholder="Find a name or address…" autocomplete="off" spellcheck="false"></label><span id="matches" aria-live="polite"></span></div>
+        <div class="code-scroll" tabindex="0" aria-label="Scrollable source code"><pre id="code"><code>Loading file…</code></pre></div>
+        <div class="editor-status"><span id="file-info">UTF-8</span><span id="preview-note">Read-only</span></div>
+      </div>
+      <div class="usage"><h3>Как использовать</h3><p>Сначала сверь сборку игры и хеш EXE. RVA прибавляется к базе модуля, смещение поля - к указателю объекта. Проверяй адреса после каждого обновления.</p><details><summary>Покрытие и проверка <span aria-hidden="true">+</span></summary><p id="coverage"></p><p id="validation"></p><p id="catalog-counts"></p><p id="analysis-status"></p><p class="hash-label">EXE SHA-256 <code id="hash"></code></p></details></div>
+      <section class="search-info" aria-label="About these tools"><h2>Автоплей Ритии, оффсеты и SDK</h2><p>Здесь собраны структуры памяти Windows x64, адреса функций и исходники на C++. Каждый набор оффсетов привязан к конкретной сборке Rhythia.</p><details><summary>Как собрать автоплей для Ритии?</summary><p>Открой раздел «Автоплей», скачай архив исходников и запусти build-autoplay.cmd. Нужны Visual Studio C++ Build Tools. В файле есть чтение памяти, обработка времени и относительный ввод мыши.</p></details><details><summary>Это чит для Ритии?</summary><p>Автоплей автоматически двигает курсор по данным клиента игры. На сайте доступны исходники этого чита для Rhythia и используемые оффсеты. Отдельный SDK позволяет читать карту без управления курсором.</p></details><details><summary>Будут ли оффсеты работать после обновления игры?</summary><p>Проверь сборку и хеш исполняемого файла. RVA отсчитывается от базы модуля, смещение поля - от объекта. Новая сборка требует повторной проверки.</p></details></section>
+      <p class="domain-note">too lazy to buy a domain for this shit. sorry about the .vercel.app lol.<br><span>secure your damn game better.</span></p>
+      <p class="credit">powered by cryshinra <span aria-hidden="true">✦</span></p>
+      <p class="notice" role="status" id="notice"></p>
+    </section>
+  </main>
+</body>
+</html>

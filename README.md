@@ -41,7 +41,13 @@ relative-input loop in one C++20 source. Download `Autoplay-source.zip`, install
 Visual Studio Build Tools with Desktop development with C++, then run
 `build-autoplay.cmd`. F8 toggles input; F10 exits. Input starts disabled.
 
-Compilation with MSVC x64 `/W4 /WX` and 11 interpolation checks pass. The current
-local map exposes an audio type that the existing profile does not support,
-so its timer is unavailable and input stays suspended. This is an experimental
-source example, not a verified ready-to-play binary. See `Autoplay-README.txt`.
+Compilation with MSVC x64 `/W4 /WX` and 11 interpolation checks pass. Both direct
+and clock-backed audio layouts are handled. A 12-second local test recorded
+5,105 samples, no timer reversals or input errors, and 241/241 nearest-to-note
+cursor positions inside the hit radius. These are coordinate checks, not game
+scoring or a promise of full-map accuracy. See `Autoplay-README.txt`.
+
+English and Russian pages have canonical URLs, reciprocal hreflang links,
+Open Graph metadata and a sitemap at `/sitemap.xml`. Submit that URL through
+Google Search Console or Yandex Webmaster to request discovery; publication
+does not guarantee indexing or ranking.

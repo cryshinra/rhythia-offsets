@@ -1,4 +1,5 @@
 'use strict';
+const russian = document.documentElement.lang === 'ru';
 const $ = selector => document.querySelector(selector);
 let currentText = '', currentName = '', manifest, requestId = 0;
 const formats = ['Offsets.hpp', 'Offsets.cs', 'Offsets.json', 'OffsetsHex.json', 'Offsets.txt'];
@@ -38,10 +39,10 @@ async function select(name) {
   $('#download').hidden=false;$('#copy').hidden=false;$('#example-guide').hidden=name!=='Autoplay.cpp';
   const id=++requestId;$('#notice').textContent='';currentName=name;
   document.querySelectorAll('.file-button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.file===name || (b.id==='autoplay-example' && name==='Autoplay.cpp'))));
-  $('#filename').textContent=name;$('#download').href=`downloads/${name}`;$('#download').download=name;$('#search').value='';$('#copy').disabled=true;
+  $('#filename').textContent=name;$('#download').href=`/downloads/${name}`;$('#download').download=name;$('#search').value='';$('#copy').disabled=true;
   $('#code').textContent='Loading file…';$('#matches').textContent='';
   try {
-    const response=await fetch(`downloads/${name}`);if(!response.ok)throw Error(`HTTP ${response.status}`);
+    const response=await fetch(`/downloads/${name}`);if(!response.ok)throw Error(`HTTP ${response.status}`);
     const text=await response.text();if(id!==requestId)return;
     currentText=text;$('#copy').disabled=false;render();$('.code-scroll').scrollTop=0;
   }catch(error){if(id!==requestId)return;currentText='';$('#code').textContent='Could not load this file. Please reload.';$('#notice').textContent=`File unavailable: ${name}`;}
@@ -52,7 +53,7 @@ function buttons(names,target) {
 let debounce;$('#search').addEventListener('input',()=>{clearTimeout(debounce);debounce=setTimeout(render,140)});
 $('#copy').addEventListener('click',async()=>{const text=currentText;try{await navigator.clipboard.writeText(text);$('#notice').textContent='File copied.';}catch{$('#notice').textContent='Clipboard unavailable. Use Download to save the file.';}});
 (async()=>{try{
-  const response=await fetch('manifest.json');if(!response.ok)throw Error('Manifest missing');manifest=await response.json();const m=manifest.metadata;
+  const response=await fetch('/manifest.json');if(!response.ok)throw Error('Manifest missing');manifest=await response.json();const m=manifest.metadata;
   $('#build').textContent=`Build ${m.steamBuild} · x64`;$('#snapshot-date').textContent=m.dumpedAt.slice(0,10)+' · static snapshot';
   $('#entry-count').textContent=`/ ${m.namedEntries} entries`;$('#coverage').textContent=m.coverage;$('#validation').textContent=m.validation;
   $('#analysis-status').textContent=[m.nativeMetadata?.reason || '',m.nativeAnalysis || ''].filter(Boolean).join(' ');
@@ -63,6 +64,6 @@ $('#copy').addEventListener('click',async()=>{const text=currentText;try{await n
 $('#autoplay-example').addEventListener('click',()=>select('Autoplay.cpp'));
 
 $('#wrap-code').addEventListener('click',()=>{const active=$('.editor').classList.toggle('wrap-code');$('#wrap-code').setAttribute('aria-pressed',String(active));});
-$('#expand-code').addEventListener('click',()=>{const active=$('.editor').classList.toggle('expanded');$('#expand-code').setAttribute('aria-pressed',String(active));$('#expand-code').textContent=active?'Collapse':'Expand';});
+$('#expand-code').addEventListener('click',()=>{const active=$('.editor').classList.toggle('expanded');$('#expand-code').setAttribute('aria-pressed',String(active));$('#expand-code').textContent=active?(russian?'Свернуть':'Collapse'):(russian?'Развернуть':'Expand');});
 
 document.addEventListener('keydown',event=>{if(event.key==='Escape' && $('.editor').classList.contains('expanded')) $('#expand-code').click();});
